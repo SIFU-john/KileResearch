@@ -5,7 +5,6 @@
 <!--
 Before you start: read STYLE.md. One learning objective only.
 Learning objective: [one sentence: after reading, you can ...]
-Results log: results/NN-short-name.md
 Delete this comment before publishing.
 -->
 
@@ -105,4 +104,4 @@ Measured on our test rig ([hardware], [software versions]):
 1. [Title](URL): [why it's relevant]
 2. [Title](URL): [why it's relevant]
 
-*Code for this article: [scripts/script_name.py](https://github.com/SIFU-john/KileResearch/blob/main/scripts/script_name.py) · Raw results: [results/NN-short-name.md](https://github.com/SIFU-john/KileResearch/blob/main/results/NN-short-name.md)*
+*Code for this article: [scripts/script_name.py](https://github.com/SIFU-john/KileResearch/blob/main/scripts/script_name.py)*

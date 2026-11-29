@@ -4,7 +4,7 @@
 
 Hands-on, beginner-friendly guides to how AI models actually run. Each article teaches **one idea**, takes 5–10 minutes to follow, and ends with something you built and measured yourself.
 
-The articles are published on Medium. This repo holds the article sources, runnable code, configs and raw results for every article, so you can reproduce what you read.
+The articles are published on Medium. This repo holds the article sources, runnable code and configs, so you can reproduce what you read.
 
 **Who it's for:** developers, IT and cloud folks, and curious learners with a beginner-to-intermediate grasp of AI.
 **Cadence:** 4 articles per week (Mon / Tue / Thu / Fri).
@@ -80,7 +80,7 @@ Titles for Weeks 2–5 are working titles and may change before publishing.
 ```
 articles/    article sources (Markdown), one file per part: NN-short-name.md
 scripts/     runnable code for each article (Python standard library unless noted)
-results/     raw benchmark outputs, with hardware and versions recorded
+results/     where to find reported results
 deploy/      Docker and Kubernetes files (Week 4)
 templates/   article and results-log templates
 STYLE.md     house style and Definition of Done for every article

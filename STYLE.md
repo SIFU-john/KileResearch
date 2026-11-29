@@ -44,7 +44,7 @@ Also include a **Troubleshooting** section with at least two common failures and
 
 - Scripts live in [`scripts/`](scripts/) and use the Python standard library unless there's a stated reason.
 - Keep code short and commented only where the reader needs it. Long code goes in the repo, not inline.
-- Every command and every number in an article has actually been run on our test rig, and the raw output is saved in [`results/`](results/). Anything not run is labeled **untested**.
+- Every command and every number in an article has actually been run on our test rig. Anything not run is labeled **untested**.
 - Never commit secrets, API keys, tokens, local absolute paths (e.g. `/Users/...`) or personal data. Check before every push.
 
 ## 5. Medium formatting
@@ -79,7 +79,7 @@ Also include a **Troubleshooting** section with at least two common failures and
 ## 8. Production workflow
 
 1. **Outline** (3 days before publishing): problem, single objective, experiment design, expected result.
-2. **Run the experiment** on the test rig. Save raw output to `results/NN-short-name.md` using the results-log template.
+2. **Run the experiment** on the test rig. Use the results-log template to record the run.
 3. **Draft** from `templates/article.md`.
 4. **Verify**: rerun every command from a clean shell and check every claim against a primary source.
 5. **Edit** against the Definition of Done and cut to length.
@@ -88,6 +88,5 @@ Also include a **Troubleshooting** section with at least two common failures and
 ## 9. File naming
 
 - Articles: `articles/NN-short-name.md` (two-digit part number, lowercase, hyphens).
-- Results: `results/NN-short-name.md`, matching the article.
 - Scripts: `scripts/descriptive_name.py` (snake_case).
 - Deploy files: `deploy/docker/` and `deploy/k8s/`.
