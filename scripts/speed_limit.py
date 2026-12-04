@@ -1,15 +1,24 @@
-"""Compare reading speed (prefill) and writing speed (decode), and estimate memory bandwidth used."""
+"""Predict the decode speed limit (bandwidth / model size), then measure it.
+
+Usage: python3 speed_limit.py BANDWIDTH_GBPS [model ...]
+Example: python3 speed_limit.py 38.4
+"""
 import json
 import random
+import statistics
 import sys
 import urllib.request
 
 OLLAMA = "http://localhost:11434"
-MODELS = sys.argv[1:] or [
+if len(sys.argv) < 2:
+    raise SystemExit("Usage: python3 speed_limit.py BANDWIDTH_GBPS [model ...]")
+BANDWIDTH = float(sys.argv[1])  # your memory bandwidth in GB/s (spec sheet)
+MODELS = sys.argv[2:] or [
     "qwen2.5:0.5b",                # 4-bit
     "qwen2.5:0.5b-instruct-q8_0",  # 8-bit
     "qwen2.5:0.5b-instruct-fp16",  # 16-bit
 ]
+RUNS = 3
 # A few hundred tokens of input so the prefill phase is long enough to time
 PROMPT = "Summarise this in one sentence:\n" + (
     "A GPU is a processor with thousands of small cores and very fast memory. " * 25
@@ -31,16 +40,22 @@ def model_size_gb(model: str) -> float:
     raise SystemExit(f"{model} not found. Run: ollama pull {model}")
 
 
-print(f"{'model':<28} | {'size GB':>7} | {'read tok/s':>10} | {'write tok/s':>11} | {'GB/s used':>9}")
+print(f"Memory bandwidth: {BANDWIDTH} GB/s\n")
+print(f"{'model':<28} | {'size GB':>7} | {'predicted':>9} | {'read tok/s':>10} | "
+      f"{'write tok/s':>11} | {'% of limit':>10}")
 for model in MODELS:
     size = model_size_gb(model)
+    predicted = BANDWIDTH / size  # each new token reads the whole model once
     post("/api/generate", {"model": model, "prompt": "hi", "stream": False,
                            "options": {"num_predict": 1}})  # warm-up: load the model
-    # A random first line stops Ollama reusing cached work from an earlier run (see Part 2)
-    prompt = f"Request {random.randint(0, 10**9)}.\n{PROMPT}"
-    r = post("/api/generate", {"model": model, "prompt": prompt, "stream": False,
-                               "options": {"temperature": 0, "num_predict": 100}})
-    read_tps = r["prompt_eval_count"] / (r["prompt_eval_duration"] / 1e9)
-    write_tps = r["eval_count"] / (r["eval_duration"] / 1e9)
-    # Every generated token reads (roughly) the whole model from memory once
-    print(f"{model:<28} | {size:>7.2f} | {read_tps:>10.0f} | {write_tps:>11.1f} | {size * write_tps:>9.1f}")
+    reads, writes = [], []
+    for _ in range(RUNS):
+        # A random first line stops Ollama reusing cached work from an earlier run
+        prompt = f"Request {random.randint(0, 10**9)}.\n{PROMPT}"
+        r = post("/api/generate", {"model": model, "prompt": prompt, "stream": False,
+                                   "options": {"temperature": 0, "num_predict": 100}})
+        reads.append(r["prompt_eval_count"] / (r["prompt_eval_duration"] / 1e9))
+        writes.append(r["eval_count"] / (r["eval_duration"] / 1e9))
+    read_tps, write_tps = statistics.median(reads), statistics.median(writes)
+    print(f"{model:<28} | {size:>7.2f} | {predicted:>9.1f} | {read_tps:>10.0f} | "
+          f"{write_tps:>11.1f} | {100 * write_tps / predicted:>9.0f}%")

@@ -1,160 +1,199 @@
-# Your AI Is Waiting on Memory, Not Math: What a GPU Really Does
+# Why AI Speed Is a Memory Problem, Not a Math Problem
 
-*By Kile Research · Inference for Beginners, Week 2 · Part 1 of 4 · ~7 min read*
+*Kile Research · Beginner's Guide to Inference, Week 2 · Part 1 of 4 · ~8 min read*
 
 ---
 
 Ask most people why AI needs a GPU and they'll say: "GPUs do lots of math, really fast."
 
-That's true, but when a chatbot is writing its answer, math usually isn't the bottleneck. **Memory is.** By the end of this article you'll have measured that on your own machine, and you'll be able to predict roughly how fast *any* computer can run a model before you buy it.
+That's true. But while a chatbot is writing its answer, math usually isn't what slows it down. **Memory is.**
 
-## What you need
+In [Part 4](04-quantization-explained.md) we saw that the 16-bit model wrote about 24 tokens per second and the 4-bit model about 57. Today we'll explain *why*, and turn it into a formula. With that formula you can **predict** how fast a model will run on a machine before you download it, or before you buy the machine.
 
-- Ollama and `qwen2.5:0.5b` from [Week 1, Part 1](01-run-your-first-llm-locally.md)
-- The 8-bit and 16-bit versions from [Week 1, Part 4](04-quantization-explained.md):
+## Why it matters
+
+- **Buying hardware:** for running models, memory bandwidth often matters more than core count or clock speed.
+- **Choosing a model:** a model that's twice as big will write about half as fast, on any hardware.
+- **Understanding everything that comes next:** the KV cache, batching and quantization are all ways of working around this one limit.
+
+---
+
+## The idea: one trip to memory per token
+
+A model is a big pile of numbers called **parameters** (or weights). Our test model, `qwen2.5:0.5b`, has about 494 million of them.
+
+Every request has two phases (see [Part 3](03-measure-inference-speed.md)):
+
+1. **Prefill (reading):** the model processes your whole prompt in one pass.
+2. **Decode (writing):** the model produces the answer one token at a time.
+
+To produce **each** new token, the model must use **every** parameter, and each parameter has to travel from RAM to the processor. So for every token, roughly the **whole model file** gets read from memory.
+
+```
+Decode, one token:   RAM ──[ entire model: 0.4–1.0 GB ]──▶ CPU ──▶ 1 token
+Prefill, 300 tokens: RAM ──[ entire model, once ]──────────▶ CPU ──▶ 300 tokens processed
+```
+
+*Alt text: during decode the whole model crosses from RAM to the CPU for every single token; during prefill one crossing serves the whole prompt.*
+
+The speed at which data moves from RAM to the processor is called **memory bandwidth**, measured in gigabytes per second (GB/s). If each token needs the whole model, the speed limit is simple division:
+
+> **Max writing speed (tokens/s) ≈ memory bandwidth (GB/s) ÷ model size (GB)**
+
+An analogy: the chef (the processor) is fast with a knife, but the pantry is down the hall. Writing a token is like cooking one plate, with a full walk to the pantry and back each time. Reading a prompt is like cooking 300 plates from one pantry trip. (The analogy breaks down a little: real chips have small, fast caches, but a 400 MB model is far too big to fit in them.)
+
+### What about the math?
+
+Each parameter does about two arithmetic operations per token (a multiply and an add). So one token costs about 2 × 0.494 billion ≈ **1 GFLOP** (a **FLOP** is one floating-point operation).
+
+Our test CPU is an Intel Core i9-8950HK: 6 cores at a 2.9 GHz base clock, each able to do 32 single-precision FLOPs per cycle with AVX2. That's roughly **550 GFLOP/s** of peak math. Here's how the two limits compare for the 16-bit model:
+
+| Limit | Calculation | Ceiling |
+|---|---|---|
+| Math (compute) | 550 GFLOP/s ÷ 1 GFLOP per token | ~550 tokens/s |
+| Memory | 38.4 GB/s ÷ 0.99 GB per token | ~39 tokens/s |
+
+The memory limit is about **14× lower**. When writing, the CPU spends most of its time waiting for numbers to arrive. (Both rows are estimates from published specs, not measurements.)
+
+---
+
+## Hands-on: predict, then measure
+
+### What you need
+
+- Ollama and the three Qwen versions from [Part 4](04-quantization-explained.md):
   ```bash
+  ollama pull qwen2.5:0.5b
   ollama pull qwen2.5:0.5b-instruct-q8_0
   ollama pull qwen2.5:0.5b-instruct-fp16
   ```
-- Python 3, nothing to install
+- Python 3 (standard library only)
+- Your machine's **memory bandwidth** (Step 1)
 
----
+### Step 1: Find your memory bandwidth
 
-## Step 1: Remember the two phases
+Look up your RAM type, speed and number of channels.
 
-In Week 1 we saw that every request has two phases:
+- **macOS:** `system_profiler SPMemoryDataType`
+- **Linux:** `sudo dmidecode -t memory`
+- **Windows:** Task Manager → Performance → Memory shows the speed; your laptop or motherboard spec sheet lists the channels.
 
-1. **Prefill (reading):** the model reads your whole prompt *at once*.
-2. **Decode (writing):** the model writes the answer *one token at a time*.
+For regular DDR RAM, the peak is **speed (MT/s) × 8 bytes × channels**. Our laptop has DDR4-2400 in two channels:
 
-Here's the key idea. To produce **each** new token, the model has to use **every one of its parameters**. For a 400 MB model, that means pulling roughly 400 MB of numbers out of memory, for every single token.
-
-- When **reading**, it can process hundreds of prompt tokens in one pass. The parameters are fetched once and reused many times. Lots of math per byte fetched.
-- When **writing**, there's only one new token per pass. The whole model is fetched for a tiny amount of math.
-
-A kitchen analogy: reading is a chef cooking 300 meals from one trip to the pantry. Writing is a chef who must walk to the pantry and back for every single plate. The chef's knife skills (the math) stop mattering. The walk (memory) is what's slow.
-
----
-
-## Step 2: Create the script
-
-Save this as `speed_limit.py`. It measures reading and writing speed for each model, then multiplies **model size × writing speed** to estimate how many gigabytes per second are flowing out of memory.
-
-```python
-"""Compare reading speed (prefill) and writing speed (decode), and estimate memory bandwidth used."""
-import json
-import random
-import sys
-import urllib.request
-
-OLLAMA = "http://localhost:11434"
-MODELS = sys.argv[1:] or [
-    "qwen2.5:0.5b",                # 4-bit
-    "qwen2.5:0.5b-instruct-q8_0",  # 8-bit
-    "qwen2.5:0.5b-instruct-fp16",  # 16-bit
-]
-# A few hundred tokens of input so the prefill phase is long enough to time
-PROMPT = "Summarise this in one sentence:\n" + (
-    "A GPU is a processor with thousands of small cores and very fast memory. " * 25
-)
-
-
-def post(path: str, payload: dict) -> dict:
-    req = urllib.request.Request(OLLAMA + path, data=json.dumps(payload).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())
-
-
-def model_size_gb(model: str) -> float:
-    with urllib.request.urlopen(OLLAMA + "/api/tags") as resp:
-        for m in json.loads(resp.read())["models"]:
-            if m["name"] == model:
-                return m["size"] / 1e9
-    raise SystemExit(f"{model} not found. Run: ollama pull {model}")
-
-
-print(f"{'model':<28} | {'size GB':>7} | {'read tok/s':>10} | {'write tok/s':>11} | {'GB/s used':>9}")
-for model in MODELS:
-    size = model_size_gb(model)
-    post("/api/generate", {"model": model, "prompt": "hi", "stream": False,
-                           "options": {"num_predict": 1}})  # warm-up: load the model
-    # A random first line stops Ollama reusing cached work from an earlier run (see Part 2)
-    prompt = f"Request {random.randint(0, 10**9)}.\n{PROMPT}"
-    r = post("/api/generate", {"model": model, "prompt": prompt, "stream": False,
-                               "options": {"temperature": 0, "num_predict": 100}})
-    read_tps = r["prompt_eval_count"] / (r["prompt_eval_duration"] / 1e9)
-    write_tps = r["eval_count"] / (r["eval_duration"] / 1e9)
-    # Every generated token reads (roughly) the whole model from memory once
-    print(f"{model:<28} | {size:>7.2f} | {read_tps:>10.0f} | {write_tps:>11.1f} | {size * write_tps:>9.1f}")
+```
+2400 × 8 × 2 = 38,400 MB/s = 38.4 GB/s
 ```
 
-Ollama reports how many tokens it read (`prompt_eval_count`) and wrote (`eval_count`), and how long each phase took, in nanoseconds. We just divide.
+Apple Silicon and GPUs list bandwidth directly in their specs (for example, Apple M2: 100 GB/s).
 
----
+✅ **You should see** one number in GB/s. Write it down.
 
-## Step 3: Run it
+### Step 2: Predict before you measure
+
+Divide your bandwidth by each model's size (`ollama list` shows the sizes). For our laptop:
+
+| Version | Size | Predicted ceiling |
+|---|---|---|
+| Q4_K_M (4-bit) | 0.398 GB | 38.4 ÷ 0.398 ≈ **96 tok/s** |
+| Q8 (8-bit) | 0.531 GB | 38.4 ÷ 0.531 ≈ **72 tok/s** |
+| FP16 (16-bit) | 0.994 GB | 38.4 ÷ 0.994 ≈ **39 tok/s** |
+
+✅ **You should see** the ceiling roughly halve each time the model size doubles.
+
+### Step 3: Measure
+
+Get [`speed_limit.py`](../scripts/speed_limit.py) from the repo and pass it your bandwidth:
 
 ```bash
-python3 speed_limit.py
+python3 speed_limit.py 38.4
 ```
 
-✅ **You should see** something like this (our 2018 Intel i9 test laptop, CPU only, Ollama 0.40.18):
+For each model, it warms the model up, runs the same ~300-token prompt three times, and reports median reading speed (prefill), median writing speed (decode), and writing speed as a **percentage of your predicted ceiling**. The key lines are:
 
-```
-model                        | size GB | read tok/s | write tok/s | GB/s used
-qwen2.5:0.5b                 |    0.40 |        350 |        57.5 |      22.9
-qwen2.5:0.5b-instruct-q8_0   |    0.53 |        335 |        41.8 |      22.2
-qwen2.5:0.5b-instruct-fp16   |    0.99 |        330 |        24.9 |      24.8
+```python
+predicted = BANDWIDTH / size                                 # the speed limit
+write_tps = r["eval_count"] / (r["eval_duration"] / 1e9)     # what we measured
+print(..., 100 * write_tps / predicted)                      # % of the limit
 ```
 
-The first run takes longer while each model loads. Your numbers will differ; the *pattern* is what matters.
+Ollama reports token counts and durations (in nanoseconds) for each phase, so we only have to divide.
+
+✅ **You should see** a table with one row per model. The first run takes longer while each model loads into memory.
 
 ---
 
-## Step 4: Read the results
+## Results
 
-**1. Reading is about 6–13× faster than writing.** Same model, same hardware: 350 tokens/s reading versus 25–58 tokens/s writing. Reading does lots of math per trip to memory. Writing doesn't.
+**Measured** on our test rig: Intel Core i9-8950HK, 16 GB DDR4-2400 (dual channel), CPU only, macOS, Ollama 0.40.18.
 
-**2. Look at the last column.** The models differ in size by 2.5×, and their writing speeds differ by more than 2×. But **GB/s used** barely moves: **22–25 GB/s every time.**
+```
+Memory bandwidth: 38.4 GB/s
 
-That's the giveaway. Each model is running into the **same wall**: how fast our laptop can move data out of memory. That rate is called **memory bandwidth**.
+model                        | size GB | predicted | read tok/s | write tok/s | % of limit
+qwen2.5:0.5b                 |    0.40 |      96.5 |        367 |        57.1 |        59%
+qwen2.5:0.5b-instruct-q8_0   |    0.53 |      72.3 |        315 |        42.0 |        58%
+qwen2.5:0.5b-instruct-fp16   |    0.99 |      38.6 |        275 |        23.4 |        61%
+```
 
-Our test laptop has DDR4-2400 memory in two channels. On paper that's 38.4 GB/s at most. We're getting about 60–65% of that, which is normal in practice.
+Here's the same data next to our Part 4 benchmark:
+
+| Version | Size | Predicted ceiling | Part 4 measured | Today measured | Today, % of ceiling |
+|---|---|---|---|---|---|
+| Q4_K_M | 0.40 GB | 96.5 tok/s | ~57 tok/s | 57.1 tok/s | 59% |
+| Q8 | 0.53 GB | 72.3 tok/s | ~47 tok/s | 42.0 tok/s | 58% |
+| FP16 | 0.99 GB | 38.6 tok/s | ~24 tok/s | 23.4 tok/s | 61% |
+
+What the numbers show:
+
+**1. The formula predicts the order and the ratios.** FP16 is about 2.5× bigger than Q4, and it writes about 2.4× slower. Speed tracks size, just as the formula says.
+
+**2. Everything lands at roughly 60% of the ceiling.** That's expected. 38.4 GB/s is a theoretical peak that real programs don't fully reach, and the model also reads a few other things per token (more on that in Part 2). The gap is about the same for all three versions, which suggests they're all hitting the same wall.
+
+**3. Reading is far faster than writing.** Prefill runs at hundreds of tokens per second because one trip to memory serves the whole prompt. In our interpretation, prefill is the phase that actually uses the CPU's math power.
+
+**4. Your machine must be quiet.** We ran the script three times. The table above is the quietest run. With a few background jobs running, a second run dropped to 47–56% of the ceiling. With heavy load (other AI jobs on the same machine), we got only 12–15%. The formula gives a **ceiling**, and anything else competing for memory pushes you further below it.
 
 ---
 
-## Step 5: Predict any machine's speed
+## Use it on any machine
 
-This gives you a powerful rule of thumb:
+Here are ceilings for a 7B model at 4-bit (about 4.7 GB in Ollama), using published bandwidth specs. These are **untested** predictions, not measurements, and real speeds should land below them:
 
-> **Maximum writing speed (tokens/s) ≈ memory bandwidth (GB/s) ÷ model size (GB)**
+| Hardware | Bandwidth (spec) | Ceiling for a 4.7 GB model |
+|---|---|---|
+| Our laptop (DDR4-2400, 2 channels) | 38.4 GB/s | ~8 tok/s |
+| Apple M2 | 100 GB/s | ~21 tok/s |
+| NVIDIA RTX 4090 | 1,008 GB/s | ~214 tok/s |
+| NVIDIA H100 SXM | 3,350 GB/s | ~713 tok/s |
 
-Let's use it for a popular 7B-parameter model at 4-bit (about 4.7 GB in Ollama). The bandwidth figures below are published specs, and the speeds are our **estimates of the ceiling**, not measurements:
-
-- **Our test laptop** (~24 GB/s measured): about **5** tokens/s
-- **Apple M2** (100 GB/s spec): about **21** tokens/s
-- **NVIDIA RTX 4090** (~1,000 GB/s spec): about **210** tokens/s
-- **NVIDIA H100** (~3,350 GB/s spec): about **700** tokens/s
-
-Expect real numbers to land well below these ceilings, like our 60–65%.
-
-**So what does a GPU really do for inference?** Yes, it has thousands of cores for the math, and that's why prefill flies. But the main reason a GPU writes answers faster is that it sits next to **extremely fast memory**. On paper, an RTX 4090's memory is more than 25× faster than our laptop's.
+So what does a GPU really do for inference? Its many cores make prefill fast. But the main reason it writes faster is that it sits next to **very fast memory**: an RTX 4090 moves data about 26× faster than our laptop.
 
 ---
 
-## Recap
+## Troubleshooting
 
-- **Reading the prompt** is limited by math (compute). **Writing the answer** is limited by memory bandwidth.
-- Each generated token needs roughly the **whole model** read from memory.
-- **Tokens/s ≈ bandwidth ÷ model size.** This is why quantization (smaller numbers) made things faster in Week 1.
-- When choosing hardware for running models, **memory bandwidth** and **memory size** often matter more than raw compute.
+- **`model not found`:** the script uses the exact names from `ollama list`. Pull the missing model, or pass your own names: `python3 speed_limit.py 38.4 qwen2.5:1.5b`.
+- **Percentages far below 50%, or jumping around between runs:** something else is using the CPU or memory. Close other apps, check `ollama ps` for other loaded models, and plug in your laptop (battery mode can slow the CPU). We hit this ourselves: with other jobs running on the same machine, our numbers dropped by 4×.
+- **Percentages above 100%:** your bandwidth figure is probably too low (check the channel count), or the model runs partly on a GPU. `ollama ps` shows where it runs.
+- **`Connection refused`:** Ollama isn't running. Start the app or run `ollama serve`.
 
-## Try this (optional)
+## Key takeaways
 
-- Look up your computer's memory bandwidth (search "<your CPU or chip> memory bandwidth"). Run the script and see what percentage you get.
-- Try a bigger model: `python3 speed_limit.py qwen2.5:1.5b`. Does GB/s used stay about the same?
+- **Writing (decode) is limited by memory bandwidth; reading (prefill) is limited by compute.**
+- For every new token, roughly the **whole model** is read from memory.
+- **Tokens/s ≈ bandwidth ÷ model size.** That's a ceiling: our CPU reached about 60% of it.
+- That's why quantization speeds things up: fewer bytes per token.
+- When picking hardware for local models, compare **memory bandwidth** and **memory size** before compute.
 
-**Next up, Part 2:** *The KV Cache: Why Long Chats Get Slower.* We've treated the model's size as the only thing in memory. It isn't. Every chat builds up a hidden pile of notes, and it grows with every message.
+## What's next
 
-*What GB/s did you get? Share your number and your hardware in the comments.*
+**Part 2: [The KV Cache: Why Long Chats Get Slower](06-kv-cache-explained.md).** We've treated the model as the only thing read from memory per token. It isn't. Every conversation builds up a hidden pile of notes, and it grows with every message.
+
+*What percentage of the ceiling did your machine reach? Post your hardware, bandwidth and numbers in the comments.*
+
+## References
+
+- Ollama API docs, response fields `eval_count`, `eval_duration`, `prompt_eval_duration`: <https://github.com/ollama/ollama/blob/main/docs/api.md>
+- Pope et al., *Efficiently Scaling Transformer Inference* (2022), on why decode is memory-bound: <https://arxiv.org/abs/2211.05102>
+- Kim et al., *SqueezeLLM: Dense-and-Sparse Quantization* (2023), on memory bandwidth as the bottleneck for single-batch generation: <https://arxiv.org/abs/2306.07629>
+- NVIDIA H100 and RTX 4090 memory bandwidth from NVIDIA product pages: <https://www.nvidia.com/en-us/data-center/h100/>, <https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/>
