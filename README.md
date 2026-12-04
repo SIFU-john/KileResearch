@@ -49,7 +49,7 @@ Week 1 test rig: Ollama 0.40.11 · Intel Core i9-8950HK (CPU only, no GPU) · ma
 | 9 | Mon 11/16 | Embeddings: How AI Turns Meaning into Numbers | 📝 Planned |
 | 10 | Tue 11/17 | Build a RAG System in ~100 Lines of Python | 📝 Planned |
 | 11 | Thu 11/19 | Why Your RAG Gives Wrong Answers: Chunking | 📝 Planned |
-| 12 | Fri 11/20 | Tool Calling: Teaching a Model to Use Functions | 📝 Planned |
+| 12 | Fri 11/20 | [Tool Calling: Teaching a Model to Use Functions](articles/11-tool-calling.md) ([`tool_calling.py`](scripts/tool_calling.py), [results](results/11-tool-calling.md)) | ✅ Written |
 
 ## Week 4: Deploy it (Nov 23–25) 📝
 
