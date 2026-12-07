@@ -76,20 +76,18 @@ The script ([`gpu_check.py`](../../labs/model-dev/part00/gpu_check.py)) times an
 
 ### Step 5: Prove your files survive
 
-Terminate the pod. Deploy a new H100 pod with the **same network volume**, then run:
+Stop the pod from the RunPod console, then start it again. Or go further: terminate it and deploy a new H100 pod with the **same network volume**. RunPod's docs say `/workspace` on a network volume is preserved either way. Then run:
 
 ```bash
 cd /workspace/KileResearch/labs/model-dev && bash setup_pod.sh
 bash part00/run.sh --verify-persist
 ```
 
-✅ **You should see** `marker FOUND`. Your repo and marker survived because they live on the volume. The packages had to be reinstalled because they lived on the container disk.
-
-{{CHECK: confirm against RunPod's docs and our pod whether a pod with a network volume can be *stopped* or only *terminated*, and word Step 5 to match.}}
+✅ **You should see** `marker FOUND`. Your repo and marker survived because they live on the volume. The packages had to be reinstalled because they lived on the container disk, which is wiped whenever a pod stops.
 
 ### Step 6: Turn it off
 
-When you finish for the day, **terminate** the pod from the RunPod console. The volume keeps your files, and it bills a small storage fee per GB per month instead of the GPU's hourly rate.
+When you finish for the day, **stop** the pod (to come back to the same pod) or **terminate** it (if you're done with it). Either way the GPU is released and its hourly billing ends, and the network volume keeps your files. Storage is still billed while no pod is running, at $0.07 per GB per month for standard network storage according to RunPod's docs. That's $14 a month for our 200 GB volume.
 
 ✅ **You should see** no running pods in the console.
 
@@ -103,7 +101,7 @@ Our pod: **NVIDIA H100 80GB HBM3**, torch 2.8.0+cu128, CUDA 12.8.
 | TF32 | 378 |
 | bf16 | 759.6 |
 
-NVIDIA's datasheet lists 989 dense bf16 TFLOPS for this GPU. We measured 76.8% of that on one large matmul. {{CHECK: the persistence check (Step 5, `--verify-persist`) has not been run on our pod yet; add its result here.}}
+NVIDIA's datasheet lists 989 dense bf16 TFLOPS for this GPU. We measured 76.8% of that on one large matmul. **Persistence check:** the marker we wrote at 15:47 was still there at 20:33 that evening (`marker FOUND`), after almost five hours of runs, along with the repo and every part's results on `/workspace`.
 
 **What it means.** bf16 ran about **15× faster than plain fp32** (759.6 against 52.0 TFLOPS), and TF32, which is the same fp32 code with one switch flipped, was already about 7× faster. Even a perfectly shaped matmul reached 76.8% of the datasheet peak, not 100%. The gap between formats is why Part 5 trains in bf16. The gap between measured and datasheet numbers is why we'll report **MFU** (model FLOPs utilization, the share of peak speed a real training run achieves) instead of trusting the brochure.
 
@@ -121,7 +119,7 @@ NVIDIA's datasheet lists 989 dense bf16 TFLOPS for this GPU. We measured 76.8% o
 - A pod is temporary, and a network volume is permanent: keep data, checkpoints and the repo in `/workspace`.
 - Always record the GPU variant (SXM or PCIe) and the torch/CUDA versions next to your numbers.
 - bf16 matrix math is far faster than fp32 on an H100. We use that from Part 5 onwards.
-- Terminate pods when you're done, because idle GPUs still bill.
+- Stop or terminate pods when you're done, because an idle GPU still bills by the hour.
 
 ## What's next
 

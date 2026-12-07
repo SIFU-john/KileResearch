@@ -28,3 +28,7 @@
 [     3.2s] bf16_pct_of_peak: 76.8
 [     3.2s] wrote /workspace/kile_persist_check.txt. Stop the pod, start it again, then run with --verify-persist.
 [     3.2s] === part00 finished in 0.1 min (0.00 GPU-hours; multiply by your pod's $/hr for cost) ===
+[     0.0s] === part00 started 2026-12-07 20:33:37 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     1.4s] marker FOUND: /workspace/kile_persist_check.txt
+[     1.4s] === part00 finished in 0.0 min (0.00 GPU-hours; multiply by your pod's $/hr for cost) ===
