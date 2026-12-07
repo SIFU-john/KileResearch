@@ -1,0 +1,3 @@
+# model-dev labs: CPU smoke-test outputs and Python caches
+.smoke/
+__pycache__/
