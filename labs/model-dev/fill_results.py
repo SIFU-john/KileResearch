@@ -7,7 +7,6 @@ from those files. {{CHECK: ...}} markers are left for a human (or agent) to reso
 """
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
