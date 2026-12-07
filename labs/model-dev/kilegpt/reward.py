@@ -5,6 +5,7 @@ GSM8K (Cobbe et al., 2021): grade-school maths word problems. Each reference ans
 """
 import random
 import re
+from decimal import Decimal, InvalidOperation
 
 # ---------------------------------------------------------------- data
 
@@ -62,10 +63,14 @@ def normalize(num):
         return None
     s = num.replace(",", "").replace("$", "").strip().rstrip(".")
     try:
-        x = float(s)
-    except ValueError:
+        x = Decimal(s)          # exact: models sometimes emit numbers with hundreds of digits
+    except InvalidOperation:
         return None
-    return str(int(x)) if x == int(x) else str(x)
+    if not x.is_finite():
+        return None
+    if x == x.to_integral_value():
+        return str(int(x))
+    return format(x.normalize(), "f")
 
 
 def gold_answer(answer):
@@ -149,6 +154,8 @@ PARSER_CASES = [
     ("So the total is \\boxed{540} meters.", None, "540"),
     ("#### 5 ... wait, #### 6", "6", "6"),
     ("no idea", None, None),
+    ("#### 2.50", "2.5", "2.5"),
+    ("the total is " + "9" * 400, None, "9" * 400),     # very long numbers must not crash the parser
 ]
 
 
