@@ -1,0 +1,76 @@
+{
+  "part": "part05",
+  "smoke": false,
+  "config": {
+    "smoke": false,
+    "seed": 1337,
+    "micro_batch": 16
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "hostname_is_runpod": true,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_count": 1,
+    "gpu_memory_gb": 85.0,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "datasets": "3.6.0",
+    "numpy": "2.2.6",
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"
+  },
+  "results": {
+    "1_fp32_baseline": {
+      "tok_per_sec": 45973,
+      "ms_per_step": 356.4,
+      "mfu": 0.036,
+      "peak_mem_gb": 29.4,
+      "speedup_vs_baseline": 1.0
+    },
+    "2_tf32": {
+      "tok_per_sec": 104620,
+      "ms_per_step": 156.6,
+      "mfu": 0.0819,
+      "peak_mem_gb": 29.4,
+      "speedup_vs_baseline": 2.28
+    },
+    "3_bf16_autocast": {
+      "tok_per_sec": 121373,
+      "ms_per_step": 135.0,
+      "mfu": 0.095,
+      "peak_mem_gb": 29.2,
+      "speedup_vs_baseline": 2.64
+    },
+    "4_flash_attention": {
+      "tok_per_sec": 340120,
+      "ms_per_step": 48.2,
+      "mfu": 0.2662,
+      "peak_mem_gb": 14.7,
+      "speedup_vs_baseline": 7.4
+    },
+    "5_torch_compile": {
+      "tok_per_sec": 461412,
+      "ms_per_step": 35.5,
+      "mfu": 0.3611,
+      "peak_mem_gb": 10.4,
+      "speedup_vs_baseline": 10.04
+    },
+    "6_fused_adamw": {
+      "tok_per_sec": 499836,
+      "ms_per_step": 32.8,
+      "mfu": 0.3912,
+      "peak_mem_gb": 10.4,
+      "speedup_vs_baseline": 10.87
+    }
+  },
+  "wall_clock_seconds": 47.5,
+  "total_speedup": 10.87,
+  "final_tok_per_sec": 499836,
+  "final_mfu": 0.3912,
+  "baseline_tok_per_sec": 45973,
+  "micro_batch": 16,
+  "seq_len": 1024
+}

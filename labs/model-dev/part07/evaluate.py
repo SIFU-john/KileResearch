@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kilegpt import eval as E  # noqa: E402
 from kilegpt import model as M  # noqa: E402
-from kilegpt.common import Run, add_common_args, autocast_for, env_int, pick_device  # noqa: E402
+from kilegpt.common import Run, add_common_args, autocast_for, env_int, pick_device, read_metrics  # noqa: E402
 from kilegpt.data import TokenLoader  # noqa: E402
 from kilegpt.plots import line_plot  # noqa: E402
 from kilegpt.tokenizer import load  # noqa: E402
@@ -24,6 +24,7 @@ def main():
                     help="compute budget, expressed as tokens for the 124M model")
     ap.add_argument("--skip-scaling", action="store_true")
     args = ap.parse_args()
+    _previous = read_metrics("part07", args.smoke) or {}      # read before Run() overwrites anything
     run = Run("part07", smoke=args.smoke, config=vars(args))
     device = pick_device(args.smoke)
     ac = autocast_for(device)
@@ -48,6 +49,10 @@ def main():
 
     # (b) equal-compute ("IsoFLOP") comparison of three sizes
     if args.skip_scaling:
+        # keep the scaling results from an earlier full run instead of wiping them
+        for k, v in _previous.items():
+            if k.startswith("iso_") or k in ("chinchilla_optimal_params",) or k.startswith("history_kile"):
+                run.metrics.setdefault(k, v)
         run.finish()
         return
     presets = ["smoke-xs", "smoke", "smoke-l"] if args.smoke else ["kile-20m", "kile-50m", "kile-124m"]

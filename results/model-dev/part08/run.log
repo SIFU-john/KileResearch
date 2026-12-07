@@ -1,0 +1,73 @@
+[     0.0s] === part08 started 2026-12-07 17:40:58 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part08
+[     1.5s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[    10.2s] evaluating Qwen2.5-0.5B base
+[     0.0s] === part08 started 2026-12-07 17:51:10 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part08
+[     1.5s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[     7.8s] evaluating Qwen2.5-0.5B base
+[    84.7s]   eval on 500: strict acc 1.0%, lenient 23.6%, format 4.0%, mean len 411.4 tokens
+[    86.8s]   sft step 1/312 epoch 0 loss 0.9207 lr 6.67e-07
+[    92.7s]   sft step 20/312 epoch 0 loss 0.6862 lr 9.91e-06
+[    98.6s]   sft step 40/312 epoch 0 loss 0.5477 lr 9.62e-06
+[   104.9s]   sft step 60/312 epoch 0 loss 0.6307 lr 9.14e-06
+[   110.8s]   sft step 80/312 epoch 0 loss 0.5398 lr 8.50e-06
+[   116.5s]   sft step 100/312 epoch 0 loss 0.5511 lr 7.71e-06
+[   122.1s]   sft step 120/312 epoch 0 loss 0.5123 lr 6.82e-06
+[   127.6s]   sft step 140/312 epoch 0 loss 0.5225 lr 5.85e-06
+[   133.1s]   sft step 160/312 epoch 1 loss 0.3914 lr 4.85e-06
+[   138.5s]   sft step 180/312 epoch 1 loss 0.4100 lr 3.85e-06
+[   143.9s]   sft step 200/312 epoch 1 loss 0.2883 lr 2.90e-06
+[   149.4s]   sft step 220/312 epoch 1 loss 0.3307 lr 2.04e-06
+[   154.9s]   sft step 240/312 epoch 1 loss 0.3418 lr 1.29e-06
+[   160.3s]   sft step 260/312 epoch 1 loss 0.3504 lr 6.95e-07
+[   165.7s]   sft step 280/312 epoch 1 loss 0.3857 lr 2.74e-07
+[   171.1s]   sft step 300/312 epoch 1 loss 0.3917 lr 4.28e-08
+[   237.8s]   eval on 500: strict acc 33.6%, lenient 33.6%, format 99.0%, mean len 93.7 tokens
+[   241.5s] saved /workspace/models/qwen-sft
+[   243.9s]   sft step 1/312 epoch 0 loss 2.1917 lr 6.67e-07
+[   249.0s]   sft step 20/312 epoch 0 loss 0.6514 lr 9.91e-06
+[   254.6s]   sft step 40/312 epoch 0 loss 0.4872 lr 9.62e-06
+[   260.1s]   sft step 60/312 epoch 0 loss 0.5144 lr 9.14e-06
+[   265.6s]   sft step 80/312 epoch 0 loss 0.4040 lr 8.50e-06
+[   271.2s]   sft step 100/312 epoch 0 loss 0.3905 lr 7.71e-06
+[   276.7s]   sft step 120/312 epoch 0 loss 0.3719 lr 6.82e-06
+[   282.2s]   sft step 140/312 epoch 0 loss 0.3620 lr 5.85e-06
+[   287.9s]   sft step 160/312 epoch 1 loss 0.3185 lr 4.85e-06
+[   293.3s]   sft step 180/312 epoch 1 loss 0.3184 lr 3.85e-06
+[   298.9s]   sft step 200/312 epoch 1 loss 0.2525 lr 2.90e-06
+[   304.4s]   sft step 220/312 epoch 1 loss 0.2788 lr 2.04e-06
+[   309.9s]   sft step 240/312 epoch 1 loss 0.2757 lr 1.29e-06
+[   315.4s]   sft step 260/312 epoch 1 loss 0.2924 lr 6.95e-07
+[   320.9s]   sft step 280/312 epoch 1 loss 0.3003 lr 2.74e-07
+[   326.4s]   sft step 300/312 epoch 1 loss 0.3131 lr 4.28e-08
+[   392.5s]   eval on 500: strict acc 36.4%, lenient 36.4%, format 98.6%, mean len 96.5 tokens
+[  1076.3s]   eval on 500: strict acc 0.0%, lenient 0.0%, format 0.0%, mean len 512.0 tokens
+[  1077.4s]   sft step 1/468 epoch 0 loss 3.0565 lr 2.17e-06
+[  1078.6s]   sft step 20/468 epoch 0 loss 2.4169 lr 4.33e-05
+[  1079.7s]   sft step 40/468 epoch 0 loss 1.9326 lr 4.91e-05
+[  1080.7s]   sft step 60/468 epoch 0 loss 1.9169 lr 4.81e-05
+[  1081.7s]   sft step 80/468 epoch 0 loss 1.7628 lr 4.66e-05
+[  1082.6s]   sft step 100/468 epoch 0 loss 1.8579 lr 4.47e-05
+[  1083.4s]   sft step 120/468 epoch 0 loss 1.7212 lr 4.24e-05
+[  1084.3s]   sft step 140/468 epoch 0 loss 1.5960 lr 3.99e-05
+[  1085.0s]   sft step 160/468 epoch 1 loss 1.5061 lr 3.71e-05
+[  1085.7s]   sft step 180/468 epoch 1 loss 1.5230 lr 3.40e-05
+[  1086.4s]   sft step 200/468 epoch 1 loss 1.3417 lr 3.08e-05
+[  1087.1s]   sft step 220/468 epoch 1 loss 1.4208 lr 2.75e-05
+[  1087.9s]   sft step 240/468 epoch 1 loss 1.4388 lr 2.42e-05
+[  1088.6s]   sft step 260/468 epoch 1 loss 1.3907 lr 2.08e-05
+[  1089.4s]   sft step 280/468 epoch 1 loss 1.4512 lr 1.76e-05
+[  1090.1s]   sft step 300/468 epoch 1 loss 1.4903 lr 1.44e-05
+[  1090.8s]   sft step 320/468 epoch 2 loss 1.2414 lr 1.15e-05
+[  1091.6s]   sft step 340/468 epoch 2 loss 1.2461 lr 8.80e-06
+[  1092.3s]   sft step 360/468 epoch 2 loss 1.2486 lr 6.40e-06
+[  1093.0s]   sft step 380/468 epoch 2 loss 1.2281 lr 4.33e-06
+[  1093.6s]   sft step 400/468 epoch 2 loss 1.2270 lr 2.63e-06
+[  1094.4s]   sft step 420/468 epoch 2 loss 1.2383 lr 1.34e-06
+[  1095.1s]   sft step 440/468 epoch 2 loss 1.3028 lr 4.72e-07
+[  1095.8s]   sft step 460/468 epoch 2 loss 1.2131 lr 4.56e-08
+[  1314.6s]   eval on 500: strict acc 2.6%, lenient 3.6%, format 81.0%, mean len 166.1 tokens
+[  1315.4s] === part08 finished in 21.9 min (0.37 GPU-hours; multiply by your pod's $/hr for cost) ===

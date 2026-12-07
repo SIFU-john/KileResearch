@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 6 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part06/`](../../results/model-dev/part06/).
 
 ---
 
@@ -43,7 +43,7 @@ We also track **validation loss** on held-out text every 250 steps. If training 
 
 - Parts 2–3 done (token shards in `/workspace/data/tokens`)
 - The timing run done, so `PRETRAIN_TOKENS` is set in `/workspace/kile_config.env`
-- About {{CHECK: real Part 6 duration}} on the H100
+- About 35 minutes on the H100 (ours: 34.1 min for 1B tokens)
 
 ### Step 1: Start the run in a session that survives disconnects
 
@@ -75,29 +75,29 @@ Open `loss_curve.png` and `lr_schedule.png` in `results/model-dev/part06/`.
 
 ## Expected results
 
-KileGPT ({{RESULT: part06.n_params}} parameters) trained for {{RESULT: part06.config.max_steps}} steps × {{RESULT: part06.config.total_batch_tokens}} tokens = {{RESULT: part06.config.total_tokens}} tokens ({{RESULT: part06.epochs_over_data}} passes over our corpus), with a peak learning rate of {{RESULT: part06.config.max_lr}} and gradient accumulation {{RESULT: part06.config.grad_accum}}.
+KileGPT (110,925,312 parameters) trained for 1,907 steps × 524,288 tokens = 1,000,000,000 tokens (0.83 passes over our corpus), with a peak learning rate of 0.0015 and gradient accumulation 16.
 
 | Progress | Training loss |
 |---|---|
-| 10% | {{RESULT: part06.train_loss_at_10pct}} |
-| 50% | {{RESULT: part06.train_loss_at_50pct}} |
-| 100% | {{RESULT: part06.train_loss_at_100pct}} |
+| 10% | 5.721 |
+| 50% | 3.711 |
+| 100% | 3.396 |
 
-Final **validation loss {{RESULT: part06.final_val_loss}}** (perplexity {{RESULT: part06.final_val_ppl}}). Throughput {{RESULT: part06.median_tok_per_sec}} tok/s at MFU {{RESULT: part06.median_mfu}}. Total training compute: {{RESULT: part06.train_flops}} FLOPs.
+Final **validation loss 3.436** (perplexity 31.07). Throughput 509,693 tok/s at MFU 39.9%. Total training compute: 7.74 × 10^17 FLOPs.
 
-{{FIGURE: part06/loss_curve.png}}
+![Training and validation loss of KileGPT-124M over one billion tokens](../../results/model-dev/part06/loss_curve.png)
 
 **Samples from the final model** (temperature 0.8):
 
-> {{RESULT: part06.final_samples.0}}
+> The water cycle is actually at an equilibrium at the equilibrium at the equilibrium at a very low equilibrium for a very long time, and it begins at the lowest level of entropy, and at a very low entropy level. The very high entropy level causes the water cycle to increase by half. The total entropy of water is about 0.5 =
 
-> {{RESULT: part06.final_samples.1}}
+> In 1905, Albert Einstein was able to predict how the world would look if things could exist. In his famous "Problem Problem" (1933), he used a mathematical model to determine the probabilities of things in the universe. In his paper, Einstein argued that, by the time the universe was still there, there would be no light
 
-> {{RESULT: part06.final_samples.2}}
+> The best way to learn programming is to use the programs in your lessons. It is important that you know about the basics and it is also not a programming language. It is a programming language that you use to program your programs. You can use the programs in your lessons to train your program to do more than you can in your classes.
 
-**What it means.** {{CHECK: we expect fluent but often factually wrong text, and validation loss close to training loss, meaning no overfitting at about one pass over the data. Describe what the samples actually get right and wrong.}} Our interpretation: the model has learned the *form* of educational English (grammar, topic flow, typical phrasing) much better than facts, which need far more data and parameters.
+**What it means.** Validation loss (3.436) ended within 0.04 of training loss (3.396), so after 0.83 passes over the data there's no sign of memorizing. The samples are the classic picture of a small pretrained model. Grammar, punctuation and topic flow are mostly right: "The best way to learn programming is to use the programs in your lessons" reads like a real sentence. Meaning and facts are not: Einstein gets a made-up 1933 "Problem Problem", and the water-cycle sample loops on "at the equilibrium". Our interpretation: the model has learned the *form* of educational English (grammar, topic flow, typical phrasing) much better than facts, which need far more data and parameters.
 
-**Time and cost:** {{RESULT: part06.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate; this is the most expensive part of the series.}}
+**Time and cost:** 34.1 min of run time on the H100. {{CHECK: cost at our pod's hourly rate; this is the most expensive part of the series.}}
 
 ## Troubleshooting
 

@@ -2,15 +2,15 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 1 · ~7 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part01/`](../../results/model-dev/part01/).
 
 ---
 
-Download a model called `Qwen2.5-0.5B`, ask it "What is the capital of France?", and it may not answer. It might write another question, start a quiz, or ramble on about France.
+There are two downloadable files called `Qwen2.5-0.5B` and `Qwen2.5-0.5B-Instruct`. They're the same size and the same architecture, and they went through much of the same training. One is a **base model**; the other is an **assistant**.
 
-Now download `Qwen2.5-0.5B-Instruct`. It has the same size and the same architecture, and much of the same training. Ask it the same question and it answers, then stops.
+We expected the base model to fail a simple question like "What is the capital of France?" by rambling or starting a quiz. It didn't. It answered "The capital of France is Paris." and stopped. Then we changed the prompt slightly, and it started inventing quiz questions.
 
-What happened between those two files is the subject of this whole series.
+What separates those two files, and why the difference is subtler than "one can chat and one can't", is the subject of this whole series.
 
 ## Why it matters
 
@@ -69,19 +69,24 @@ Open `results/model-dev/part01/metrics.json` and look at `base_stopped_count`, `
 
 ## Expected results
 
-Our run, on {{RESULT: part01.env.gpu_name}}:
+Our run, on NVIDIA H100 80GB HBM3:
 
 | Prompt | Base (raw) | Base (document style) | Instruct |
 |---|---|---|---|
-| "What is the capital of France?" | {{RESULT: part01.samples.0.output}} | {{RESULT: part01.samples.4.output}} | {{RESULT: part01.samples.8.output}} |
-| "A shop sells pens at 3 dollars each…" | {{RESULT: part01.samples.2.output}} | {{RESULT: part01.samples.6.output}} | {{RESULT: part01.samples.10.output}} |
-| Stopped on its own (of {{RESULT: part01.n_prompts}}) | {{RESULT: part01.base_stopped_count}} | {{RESULT: part01.base_doc_style_stopped_count}} | {{RESULT: part01.instruct_stopped_count}} |
+| "What is the capital of France?" | The capital of France is Paris. | The capital of France is Paris. A single-select problem: Is the question answered in a satisfactory fashion? Available options: (1). yes (2). no (1). | The capital of France is Paris. |
+| "A shop sells pens at 3 dollars each…" | "…3 dollars/pen × 7 pens = 21 dollars. Therefore, the cost of 7 pens is `\(\boxed{21}\)` dollars." | "…The cost of 7 pens is 3 * 7 = $21. So the answer is 21. **Question: A certain store sells 200 pencils a day…**" (cut off at the limit) | "…3 dollars/pen × 7 pens = 21 dollars. Therefore, 7 pens would cost 21 dollars." |
+| Stopped on its own (of 4) | 4 | 2 | 4 |
 
-**What it means.** {{CHECK: we expect the base model to continue text instead of answering, and to rarely stop on its own; the document-style prompt to pull out a plausible answer more often; and Instruct to answer and stop every time. Rewrite to match the real outputs.}}
+**What it means.** This isn't the result we predicted, and it's more interesting for it:
 
-Our interpretation: **the knowledge comes from pretraining, and the behaviour comes from post-training.** The "Question: … Answer:" trick works because the base model has seen many web pages shaped like that. Post-training didn't need to teach it where Paris is. It taught the model when to answer and when to stop.
+- **The base model answered all four plain questions sensibly and stopped every time**, just like Instruct. Even the haiku came out as a short poem.
+- **The "Question: … Answer:" wrapper made it worse.** It stopped only 2 of 4 times. After answering the pens question correctly, it wrote a brand-new practice question and kept going. Its GPU haiku turned into "A Forceful Power" repeated until it hit the limit.
 
-**Time and cost:** {{RESULT: part01.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+Our interpretation: modern base models aren't the pure "continue the web page" machines of the GPT-2 era. Their pretraining text evidently contains plenty of question-and-answer material, so a plain question often gets a plain answer. But a base model has no stable sense of **where its turn ends**. Give it a prompt that looks like the start of a worksheet, and it does what worksheets do: it writes more questions.
+
+The real gap shows when we need a *specific format*. In Part 9, on 500 maths problems, this base model used the answer format we asked for only 4% of the time. One round of SFT took that to 99%. **The knowledge comes from pretraining; reliable behaviour comes from post-training.**
+
+**Time and cost:** 31 s of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 
@@ -91,7 +96,7 @@ Our interpretation: **the knowledge comes from pretraining, and the behaviour co
 
 ## Key takeaways
 
-- A **base model** continues text. An **assistant** is a base model plus post-training.
+- A **base model** continues text, and a modern one often looks like it's answering. An **assistant** is a base model plus post-training, and it follows formats and ends its turn reliably.
 - The pipeline is pretraining → SFT → preference tuning → RL, and each stage teaches a different thing.
 - Pretraining provides the knowledge and almost all of the compute. Post-training shapes behaviour.
 - RL can only amplify what pretraining created, which is why we switch to a stronger base model in Part 8.

@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 8 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part08/`](../../results/model-dev/part08/).
 
 ---
 
@@ -50,7 +50,7 @@ Our interpretation: we want the model to learn how to *answer*, not to imitate u
 ### What you need
 
 - Parts 6–7 done (for the KileGPT comparison)
-- About {{CHECK: real Part 8 duration}} on the H100
+- About 22 minutes on the H100 (ours: 21.9 min for all five steps)
 
 ### Step 1: Run SFT
 
@@ -77,33 +77,39 @@ In `results/model-dev/part08/metrics.json`, compare `qwen_base.examples` with `q
 
 ## Expected results
 
-One training example has {{RESULT: part08.example_prompt_tokens}} prompt tokens and {{RESULT: part08.example_answer_tokens}} answer tokens, so with masking only {{RESULT: part08.example_loss_token_fraction}} of its tokens count towards the loss. We trained on {{RESULT: part08.n_sft_examples}} examples ({{RESULT: part08.sft_tokens_per_epoch}} tokens per epoch).
+One training example has 85 prompt tokens and 63 answer tokens, so with masking only 42.6% of its tokens count towards the loss. We trained on 5,000 examples (964,283 tokens per epoch).
 
 Scores on the 500 test problems ("format" = the answer contains `#### <number>`; "accuracy" = that number is correct):
 
 | Model | Format | Accuracy |
 |---|---|---|
-| Qwen2.5-0.5B base | {{RESULT: part08.qwen_base.format_rate}} | {{RESULT: part08.qwen_base.accuracy}} |
-| + SFT, masked | {{RESULT: part08.qwen_sft.format_rate}} | **{{RESULT: part08.qwen_sft.accuracy}}** |
-| + SFT, no masking | {{RESULT: part08.qwen_sft_nomask.format_rate}} | {{RESULT: part08.qwen_sft_nomask.accuracy}} |
-| KileGPT base | {{RESULT: part08.kilegpt_base.format_rate}} | {{RESULT: part08.kilegpt_base.accuracy}} |
-| KileGPT + SFT | {{RESULT: part08.kilegpt_sft.format_rate}} | {{RESULT: part08.kilegpt_sft.accuracy}} |
+| Qwen2.5-0.5B base | 4.0% | 1.0% |
+| + SFT, masked | 99.0% | **33.6%** |
+| + SFT, no masking | 98.6% | 36.4% |
+| KileGPT base | 0.0% | 0.0% |
+| KileGPT + SFT | 81.0% | 2.6% |
 
-{{FIGURE: part08/sft_loss.png}}
+![SFT training loss for Qwen2.5-0.5B and KileGPT](../../results/model-dev/part08/sft_loss.png)
+
+Both answers below are to the first test problem (the correct answer is 18). Both are wrong, but notice the *shape*: worked steps, then `#### <number>`.
 
 Qwen after SFT:
 
-> {{RESULT: part08.qwen_sft.examples.0.completion}}
+> She eats 3 eggs a day and she has 16 eggs so she eats 3*16 = 48 eggs a day She bakes 4 muffins a day and she has 16 eggs so she bakes 4*16 = 64 muffins a day … *(continues)*
 
 KileGPT after SFT:
 
-> {{RESULT: part08.kilegpt_sft.examples.0.completion}}
+> First find the total number of eggs Janet eats each day: 16 eggs/day * 16 eggs/day = 24 eggs Then find the total number of eggs Janet eats each day: 24 eggs * 6 eggs/day = 24 eggs Then add the number of eggs Janet eats each day to find the total number of eggs she makes each day: 24 eggs + 24 eggs = 48 eggs #### 48
 
-**What it means.** {{CHECK: expected: SFT pushes Qwen's format rate close to 100% and lifts accuracy; masked vs unmasked differ only slightly on this task (say so plainly if there is no clear difference); KileGPT learns the format but stays near 0% accuracy. Rewrite to match.}}
+**What it means.** Three findings:
+
+- **SFT fixed the format almost completely.** Qwen's format rate went from 4.0% to 99.0%, and accuracy from 1.0% to 33.6%. Most of that jump is the model finally *writing the answer where we look for it*. Average answer length also fell from 411 to 94 tokens.
+- **Loss masking made no measurable difference here.** The unmasked copy scored 36.4% against 33.6% for the masked one. That 2.8-point gap is within the noise for 500 problems (about one standard error of a difference is 3 points), so we can't call a winner. Our interpretation: GSM8K prompts are short and similar to each other, so learning to predict them costs the model little. Masking matters more when prompts are long or varied, such as documents in RAG or multi-turn chats. We still mask, because it's the standard default and never hurt.
+- **KileGPT learned the format but not the maths.** Its format rate rose from 0% to 81%, but accuracy only reached 2.6% (13 of 500). Its answers look like worked solutions, as you can see above, but the arithmetic is nonsense.
 
 Our interpretation, which drives the rest of the series: **SFT teaches format, not ability.** KileGPT now writes answers that look like maths solutions, but an hour of pretraining didn't give it arithmetic or reasoning to draw on. Qwen's pretraining did, and SFT makes that ability easy to use.
 
-**Time and cost:** {{RESULT: part08.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 21.9 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

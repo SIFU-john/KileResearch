@@ -2,11 +2,11 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 7 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part07/`](../../results/model-dev/part07/).
 
 ---
 
-Part 6 ended with a validation loss of {{RESULT: part06.final_val_loss}}. Is that good?
+Part 6 ended with a validation loss of 3.436. Is that good?
 
 On its own, a loss number means very little. It depends on the tokenizer, the data and the model size. To judge a model we need numbers we can interpret, a task with a clear right answer, and a way to ask whether a different model would have done better with the same budget.
 
@@ -39,7 +39,7 @@ We train three KileGPT sizes, about 20M, 50M and 124M parameters, each with the 
 ### What you need
 
 - The Part 6 checkpoint (`/workspace/checkpoints/kilegpt-124m/final.pt`)
-- About {{CHECK: real Part 7 duration}} on the H100, mostly the three scaling runs
+- About 27 minutes on the H100 (ours: 26.9 min, of which the three scaling runs took about 25)
 
 ### Step 1: Evaluate and run the scaling experiment
 
@@ -70,27 +70,29 @@ bash part07/run.sh --skip-scaling
 
 | Metric | KileGPT | Reference point |
 |---|---|---|
-| Validation loss | {{RESULT: part07.val_loss}} | — |
-| Perplexity | {{RESULT: part07.val_ppl}} | {{RESULT: part07.uniform_ppl}} (uniform guessing) |
-| HellaSwag accuracy ({{RESULT: part07.hellaswag_n}} examples) | {{RESULT: part07.hellaswag_acc}} | {{RESULT: part07.hellaswag_random}} (random) |
+| Validation loss | 3.418 | — |
+| Perplexity | 30.5 | 32,768 (uniform guessing) |
+| HellaSwag accuracy (10,042 examples) | 26.7% | 25.0% (random) |
 
-{{CHECK: we expect HellaSwag a few points above 25%. Above chance is a real signal, but far from strong. State whether the measured gap is meaningful: with about 10,000 examples, a 1-point difference is about 2 standard errors.}}
+KileGPT scores **1.7 points above random**. With 10,042 questions, one standard error is about 0.4 points, so the gap is roughly 4 standard errors: a real signal, but a weak one. Common-sense completion needs far more than an hour of pretraining. (Validation loss here, 3.418, differs slightly from Part 6's 3.436 because we average over 5× more validation text.)
 
-**Equal compute: {{RESULT: part07.iso_compute_flops}} FLOPs per model**
+**Equal compute: 1.55 × 10^17 FLOPs per model**
 
 | Model | Parameters | Tokens | Tokens per parameter | Final val loss |
 |---|---|---|---|---|
-| kile-20m | {{RESULT: part07.iso_results.0.n_params}} | {{RESULT: part07.iso_results.0.tokens}} | {{RESULT: part07.iso_results.0.tokens_per_param}} | {{RESULT: part07.iso_results.0.final_val_loss}} |
-| kile-50m | {{RESULT: part07.iso_results.1.n_params}} | {{RESULT: part07.iso_results.1.tokens}} | {{RESULT: part07.iso_results.1.tokens_per_param}} | {{RESULT: part07.iso_results.1.final_val_loss}} |
-| kile-124m | {{RESULT: part07.iso_results.2.n_params}} | {{RESULT: part07.iso_results.2.tokens}} | {{RESULT: part07.iso_results.2.tokens_per_param}} | {{RESULT: part07.iso_results.2.final_val_loss}} |
+| kile-20m | 23,602,944 | 923,888,354 | 39.1 | 3.776 |
+| kile-50m | 42,484,736 | 512,475,340 | 12.1 | 3.917 |
+| kile-124m | 110,925,312 | 200,000,000 | 1.8 | 4.816 |
 
-{{FIGURE: part07/isoflop.png}}
+![Final validation loss of three model sizes trained with the same compute](../../results/model-dev/part07/isoflop.png)
 
-Best size for this budget: **{{RESULT: part07.iso_best_preset}}**. The Chinchilla rule of thumb (D = 20N) predicts about {{RESULT: part07.chinchilla_optimal_params}} parameters.
+Best size for this budget: **kile-20m**. The Chinchilla rule of thumb (D = 20N) predicts about 35,918,414 parameters.
 
-**What it means.** {{CHECK: compare the measured winner with the Chinchilla estimate. At this tiny scale and short training, expect a rough match at best. Report honestly if the biggest or smallest model wins, and explain why: the smallest model may repeat data, and small runs have noisy losses.}} Three points don't make a law, but they show the method labs use, with more points and much more compute.
+**What it means.** At this budget **the smallest model won**: 20M parameters trained on 924M tokens beat 50M on 512M, and both crushed 124M on just 200M tokens (1.8 tokens per parameter, far too little data). The Chinchilla rule predicts an optimum of about 36M parameters, between our two best points, and our curve is consistent with that: the minimum lies somewhere between 20M and 50M. The 20M model read 924M tokens, less than our 1.2B-token corpus, so it didn't need to repeat data to win.
 
-**Time and cost:** {{RESULT: part07.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+Our interpretation: for a fixed budget, **too big is a worse mistake than too small**. The 124M model didn't fail because big models are bad. It failed because it saw less than 2 tokens per parameter. Three points don't make a law, but they show the method labs use, with more points and much more compute.
+
+**Time and cost:** 26.9 min of run time on the H100 for the full run (evaluation plus scaling). {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

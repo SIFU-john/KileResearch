@@ -1,0 +1,372 @@
+[     0.0s] === part07 started 2026-12-07 17:09:40 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part07
+[     1.5s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[     9.0s] Part 6 model: val loss 3.4178, perplexity 30.5 (a uniform guess would be 32,768)
+[   141.1s] HellaSwag (10042 examples): 26.7% (random = 25%)
+[   142.5s] --- kile-20m: 23.6M params x 924M tokens (39.1 tokens/param)
+[   143.7s] model kile-20m: 23.6M params, vocab 32768, 1762 steps x 524,288 tokens, grad_accum 16
+[   152.8s] step     1/1762 loss 10.4584 lr 3.00e-05 norm 5.62 67k tok/s MFU 1.1%
+[   155.6s] step    10/1762 loss 9.3225 lr 3.00e-04 norm 1.67 1693k tok/s MFU 28.7%
+[   158.8s] step    20/1762 loss 8.0232 lr 6.00e-04 norm 1.55 1675k tok/s MFU 28.4%
+[   161.9s] step    30/1762 loss 7.4295 lr 9.00e-04 norm 0.48 1641k tok/s MFU 27.8%
+[   165.0s] step    40/1762 loss 7.2013 lr 1.20e-03 norm 0.92 1663k tok/s MFU 28.2%
+[   168.2s] step    50/1762 loss 6.9427 lr 1.50e-03 norm 0.57 1672k tok/s MFU 28.3%
+[   171.3s] step    60/1762 loss 6.7320 lr 1.80e-03 norm 0.52 1682k tok/s MFU 28.5%
+[   174.4s] step    70/1762 loss 6.6105 lr 2.10e-03 norm 0.41 1683k tok/s MFU 28.5%
+[   177.5s] step    80/1762 loss 6.5211 lr 2.40e-03 norm 0.89 1691k tok/s MFU 28.6%
+[   180.6s] step    90/1762 loss 6.4699 lr 2.70e-03 norm 0.96 1690k tok/s MFU 28.6%
+[   183.8s] step   100/1762 loss 6.3727 lr 3.00e-03 norm 0.41 1696k tok/s MFU 28.7%
+[   187.9s]   val loss 6.3708
+[   191.0s] step   110/1762 loss 6.2820 lr 3.00e-03 norm 0.34 1682k tok/s MFU 28.5%
+[   194.1s] step   120/1762 loss 6.1613 lr 3.00e-03 norm 0.22 1694k tok/s MFU 28.7%
+[   197.3s] step   130/1762 loss 6.1004 lr 3.00e-03 norm 0.40 1688k tok/s MFU 28.6%
+[   200.4s] step   140/1762 loss 6.0325 lr 3.00e-03 norm 0.26 1682k tok/s MFU 28.5%
+[   203.5s] step   150/1762 loss 5.9394 lr 2.99e-03 norm 0.32 1695k tok/s MFU 28.7%
+[   206.6s] step   160/1762 loss 5.8842 lr 2.99e-03 norm 0.39 1699k tok/s MFU 28.8%
+[   209.7s] step   170/1762 loss 5.8449 lr 2.99e-03 norm 0.48 1684k tok/s MFU 28.5%
+[   212.8s] step   180/1762 loss 5.7512 lr 2.98e-03 norm 0.24 1684k tok/s MFU 28.5%
+[   215.9s] step   190/1762 loss 5.6814 lr 2.98e-03 norm 0.47 1683k tok/s MFU 28.5%
+[   219.0s] step   200/1762 loss 5.6557 lr 2.98e-03 norm 0.37 1697k tok/s MFU 28.8%
+[   219.3s]   val loss 5.6579
+[   222.4s] step   210/1762 loss 5.5699 lr 2.97e-03 norm 0.30 1682k tok/s MFU 28.5%
+[   225.6s] step   220/1762 loss 5.5429 lr 2.97e-03 norm 0.46 1633k tok/s MFU 27.7%
+[   228.7s] step   230/1762 loss 5.4964 lr 2.96e-03 norm 0.46 1677k tok/s MFU 28.4%
+[   231.8s] step   240/1762 loss 5.4493 lr 2.95e-03 norm 0.43 1679k tok/s MFU 28.4%
+[   234.9s] step   250/1762 loss 5.4321 lr 2.95e-03 norm 0.62 1695k tok/s MFU 28.7%
+[   238.1s] step   260/1762 loss 5.3328 lr 2.94e-03 norm 0.43 1665k tok/s MFU 28.2%
+[   241.2s] step   270/1762 loss 5.3059 lr 2.93e-03 norm 0.51 1694k tok/s MFU 28.7%
+[   244.3s] step   280/1762 loss 5.2691 lr 2.92e-03 norm 0.69 1690k tok/s MFU 28.6%
+[   247.4s] step   290/1762 loss 5.2247 lr 2.91e-03 norm 0.51 1698k tok/s MFU 28.8%
+[   250.5s] step   300/1762 loss 5.1637 lr 2.91e-03 norm 0.54 1677k tok/s MFU 28.4%
+[   250.8s]   val loss 5.1857
+[   253.9s] step   310/1762 loss 5.1263 lr 2.90e-03 norm 0.56 1696k tok/s MFU 28.7%
+[   257.0s] step   320/1762 loss 5.1110 lr 2.89e-03 norm 0.56 1681k tok/s MFU 28.5%
+[   260.1s] step   330/1762 loss 5.0395 lr 2.88e-03 norm 0.45 1696k tok/s MFU 28.7%
+[   263.2s] step   340/1762 loss 4.9912 lr 2.86e-03 norm 0.56 1686k tok/s MFU 28.6%
+[   266.4s] step   350/1762 loss 4.9534 lr 2.85e-03 norm 0.45 1691k tok/s MFU 28.6%
+[   269.4s] step   360/1762 loss 4.9071 lr 2.84e-03 norm 0.48 1698k tok/s MFU 28.8%
+[   272.6s] step   370/1762 loss 4.8855 lr 2.83e-03 norm 0.58 1677k tok/s MFU 28.4%
+[   275.7s] step   380/1762 loss 4.8499 lr 2.82e-03 norm 0.39 1682k tok/s MFU 28.5%
+[   278.8s] step   390/1762 loss 4.7462 lr 2.80e-03 norm 0.40 1655k tok/s MFU 28.0%
+[   282.0s] step   400/1762 loss 4.7552 lr 2.79e-03 norm 0.43 1696k tok/s MFU 28.7%
+[   282.2s]   val loss 4.7680
+[   285.3s] step   410/1762 loss 4.7358 lr 2.78e-03 norm 0.43 1680k tok/s MFU 28.5%
+[   288.4s] step   420/1762 loss 4.6732 lr 2.76e-03 norm 0.43 1701k tok/s MFU 28.8%
+[   291.5s] step   430/1762 loss 4.6598 lr 2.75e-03 norm 0.39 1706k tok/s MFU 28.9%
+[   294.6s] step   440/1762 loss 4.6289 lr 2.73e-03 norm 0.43 1697k tok/s MFU 28.7%
+[   297.7s] step   450/1762 loss 4.5806 lr 2.72e-03 norm 0.37 1691k tok/s MFU 28.6%
+[   300.8s] step   460/1762 loss 4.5772 lr 2.70e-03 norm 0.41 1702k tok/s MFU 28.8%
+[   303.9s] step   470/1762 loss 4.5438 lr 2.68e-03 norm 0.36 1690k tok/s MFU 28.6%
+[   307.0s] step   480/1762 loss 4.4872 lr 2.67e-03 norm 0.37 1698k tok/s MFU 28.8%
+[   310.0s] step   490/1762 loss 4.4740 lr 2.65e-03 norm 0.42 1703k tok/s MFU 28.9%
+[   313.1s] step   500/1762 loss 4.4381 lr 2.63e-03 norm 0.37 1691k tok/s MFU 28.7%
+[   313.4s]   val loss 4.4605
+[   316.5s] step   510/1762 loss 4.4254 lr 2.62e-03 norm 0.37 1678k tok/s MFU 28.4%
+[   319.7s] step   520/1762 loss 4.4066 lr 2.60e-03 norm 0.41 1675k tok/s MFU 28.4%
+[   322.8s] step   530/1762 loss 4.3691 lr 2.58e-03 norm 0.28 1663k tok/s MFU 28.2%
+[   325.9s] step   540/1762 loss 4.3833 lr 2.56e-03 norm 0.52 1685k tok/s MFU 28.6%
+[   329.1s] step   550/1762 loss 4.3549 lr 2.54e-03 norm 0.38 1682k tok/s MFU 28.5%
+[   332.2s] step   560/1762 loss 4.2983 lr 2.52e-03 norm 0.29 1680k tok/s MFU 28.5%
+[   335.3s] step   570/1762 loss 4.3052 lr 2.50e-03 norm 0.37 1679k tok/s MFU 28.4%
+[   338.4s] step   580/1762 loss 4.2763 lr 2.48e-03 norm 0.32 1677k tok/s MFU 28.4%
+[   341.5s] step   590/1762 loss 4.2773 lr 2.46e-03 norm 0.36 1661k tok/s MFU 28.1%
+[   344.7s] step   600/1762 loss 4.2656 lr 2.44e-03 norm 0.31 1676k tok/s MFU 28.4%
+[   344.9s]   val loss 4.2663
+[   348.0s] step   610/1762 loss 4.2416 lr 2.42e-03 norm 0.40 1681k tok/s MFU 28.5%
+[   351.2s] step   620/1762 loss 4.2283 lr 2.40e-03 norm 0.29 1683k tok/s MFU 28.5%
+[   354.3s] step   630/1762 loss 4.1986 lr 2.38e-03 norm 0.32 1680k tok/s MFU 28.5%
+[   357.4s] step   640/1762 loss 4.2028 lr 2.36e-03 norm 0.40 1681k tok/s MFU 28.5%
+[   360.5s] step   650/1762 loss 4.1955 lr 2.34e-03 norm 0.33 1684k tok/s MFU 28.5%
+[   363.6s] step   660/1762 loss 4.1956 lr 2.31e-03 norm 0.34 1678k tok/s MFU 28.4%
+[   366.8s] step   670/1762 loss 4.1719 lr 2.29e-03 norm 0.29 1681k tok/s MFU 28.5%
+[   369.9s] step   680/1762 loss 4.1670 lr 2.27e-03 norm 0.33 1683k tok/s MFU 28.5%
+[   373.0s] step   690/1762 loss 4.1518 lr 2.25e-03 norm 0.30 1681k tok/s MFU 28.5%
+[   376.1s] step   700/1762 loss 4.1489 lr 2.22e-03 norm 0.30 1678k tok/s MFU 28.4%
+[   376.3s]   val loss 4.1598
+[   379.5s] step   710/1762 loss 4.1409 lr 2.20e-03 norm 0.31 1677k tok/s MFU 28.4%
+[   382.6s] step   720/1762 loss 4.1266 lr 2.18e-03 norm 0.40 1684k tok/s MFU 28.5%
+[   385.7s] step   730/1762 loss 4.1172 lr 2.15e-03 norm 0.26 1678k tok/s MFU 28.4%
+[   388.8s] step   740/1762 loss 4.1155 lr 2.13e-03 norm 0.29 1686k tok/s MFU 28.6%
+[   392.0s] step   750/1762 loss 4.1096 lr 2.11e-03 norm 0.38 1683k tok/s MFU 28.5%
+[   395.1s] step   760/1762 loss 4.0655 lr 2.08e-03 norm 0.27 1682k tok/s MFU 28.5%
+[   398.2s] step   770/1762 loss 4.0889 lr 2.06e-03 norm 0.29 1666k tok/s MFU 28.2%
+[   401.3s] step   780/1762 loss 4.0513 lr 2.03e-03 norm 0.30 1683k tok/s MFU 28.5%
+[   404.4s] step   790/1762 loss 4.0842 lr 2.01e-03 norm 0.31 1680k tok/s MFU 28.5%
+[   407.6s] step   800/1762 loss 4.0443 lr 1.98e-03 norm 0.27 1672k tok/s MFU 28.3%
+[   407.8s]   val loss 4.0704
+[   410.9s] step   810/1762 loss 4.0596 lr 1.96e-03 norm 0.32 1683k tok/s MFU 28.5%
+[   414.1s] step   820/1762 loss 4.0474 lr 1.93e-03 norm 0.30 1678k tok/s MFU 28.4%
+[   417.2s] step   830/1762 loss 4.0367 lr 1.91e-03 norm 0.30 1678k tok/s MFU 28.4%
+[   420.3s] step   840/1762 loss 4.0405 lr 1.88e-03 norm 0.35 1680k tok/s MFU 28.5%
+[   423.4s] step   850/1762 loss 3.9857 lr 1.86e-03 norm 0.39 1682k tok/s MFU 28.5%
+[   426.5s] step   860/1762 loss 4.0236 lr 1.83e-03 norm 0.25 1674k tok/s MFU 28.4%
+[   429.7s] step   870/1762 loss 4.0259 lr 1.81e-03 norm 0.34 1687k tok/s MFU 28.6%
+[   432.8s] step   880/1762 loss 3.9881 lr 1.78e-03 norm 0.26 1688k tok/s MFU 28.6%
+[   435.9s] step   890/1762 loss 3.9949 lr 1.76e-03 norm 0.27 1679k tok/s MFU 28.4%
+[   439.0s] step   900/1762 loss 4.0036 lr 1.73e-03 norm 0.38 1686k tok/s MFU 28.6%
+[   439.3s]   val loss 4.0143
+[   442.4s] step   910/1762 loss 3.9648 lr 1.71e-03 norm 0.30 1674k tok/s MFU 28.4%
+[   445.5s] step   920/1762 loss 3.9744 lr 1.68e-03 norm 0.29 1681k tok/s MFU 28.5%
+[   448.6s] step   930/1762 loss 3.9538 lr 1.66e-03 norm 0.35 1673k tok/s MFU 28.4%
+[   451.8s] step   940/1762 loss 3.9676 lr 1.63e-03 norm 0.27 1676k tok/s MFU 28.4%
+[   454.9s] step   950/1762 loss 3.9530 lr 1.60e-03 norm 0.27 1674k tok/s MFU 28.4%
+[   458.0s] step   960/1762 loss 3.9505 lr 1.58e-03 norm 0.28 1670k tok/s MFU 28.3%
+[   461.1s] step   970/1762 loss 3.9572 lr 1.55e-03 norm 0.27 1686k tok/s MFU 28.6%
+[   464.2s] step   980/1762 loss 3.9335 lr 1.53e-03 norm 0.28 1686k tok/s MFU 28.6%
+[   467.4s] step   990/1762 loss 3.9663 lr 1.50e-03 norm 0.33 1681k tok/s MFU 28.5%
+[   470.5s] step  1000/1762 loss 3.9258 lr 1.48e-03 norm 0.32 1667k tok/s MFU 28.2%
+[   470.7s]   val loss 3.9632
+[   473.9s] step  1010/1762 loss 3.9503 lr 1.45e-03 norm 0.27 1683k tok/s MFU 28.5%
+[   477.0s] step  1020/1762 loss 3.9229 lr 1.43e-03 norm 0.27 1684k tok/s MFU 28.5%
+[   480.1s] step  1030/1762 loss 3.9123 lr 1.40e-03 norm 0.28 1669k tok/s MFU 28.3%
+[   483.2s] step  1040/1762 loss 3.8933 lr 1.38e-03 norm 0.33 1675k tok/s MFU 28.4%
+[   486.4s] step  1050/1762 loss 3.9036 lr 1.35e-03 norm 0.26 1678k tok/s MFU 28.4%
+[   489.5s] step  1060/1762 loss 3.9211 lr 1.33e-03 norm 0.27 1685k tok/s MFU 28.6%
+[   492.6s] step  1070/1762 loss 3.9131 lr 1.30e-03 norm 0.27 1678k tok/s MFU 28.4%
+[   495.7s] step  1080/1762 loss 3.9172 lr 1.28e-03 norm 0.37 1678k tok/s MFU 28.4%
+[   498.8s] step  1090/1762 loss 3.9223 lr 1.25e-03 norm 0.30 1683k tok/s MFU 28.5%
+[   502.0s] step  1100/1762 loss 3.8776 lr 1.23e-03 norm 0.26 1683k tok/s MFU 28.5%
+[   502.2s]   val loss 3.9151
+[   505.3s] step  1110/1762 loss 3.9032 lr 1.20e-03 norm 0.29 1679k tok/s MFU 28.4%
+[   508.4s] step  1120/1762 loss 3.8700 lr 1.18e-03 norm 0.29 1681k tok/s MFU 28.5%
+[   511.6s] step  1130/1762 loss 3.8900 lr 1.16e-03 norm 0.29 1684k tok/s MFU 28.5%
+[   514.7s] step  1140/1762 loss 3.8750 lr 1.13e-03 norm 0.26 1686k tok/s MFU 28.6%
+[   517.8s] step  1150/1762 loss 3.8581 lr 1.11e-03 norm 0.28 1675k tok/s MFU 28.4%
+[   520.9s] step  1160/1762 loss 3.8509 lr 1.09e-03 norm 0.26 1680k tok/s MFU 28.5%
+[   524.0s] step  1170/1762 loss 3.8588 lr 1.06e-03 norm 0.26 1658k tok/s MFU 28.1%
+[   527.2s] step  1180/1762 loss 3.8574 lr 1.04e-03 norm 0.26 1677k tok/s MFU 28.4%
+[   530.3s] step  1190/1762 loss 3.8755 lr 1.02e-03 norm 0.34 1678k tok/s MFU 28.4%
+[   533.4s] step  1200/1762 loss 3.8567 lr 9.95e-04 norm 0.29 1681k tok/s MFU 28.5%
+[   533.7s]   val loss 3.8826
+[   536.8s] step  1210/1762 loss 3.8671 lr 9.73e-04 norm 0.25 1669k tok/s MFU 28.3%
+[   539.9s] step  1220/1762 loss 3.8525 lr 9.51e-04 norm 0.29 1676k tok/s MFU 28.4%
+[   543.0s] step  1230/1762 loss 3.8915 lr 9.29e-04 norm 0.27 1675k tok/s MFU 28.4%
+[   546.1s] step  1240/1762 loss 3.8033 lr 9.08e-04 norm 0.29 1674k tok/s MFU 28.4%
+[   549.3s] step  1250/1762 loss 3.8414 lr 8.87e-04 norm 0.26 1671k tok/s MFU 28.3%
+[   552.4s] step  1260/1762 loss 3.8257 lr 8.66e-04 norm 0.28 1680k tok/s MFU 28.5%
+[   555.5s] step  1270/1762 loss 3.8402 lr 8.45e-04 norm 0.29 1685k tok/s MFU 28.5%
+[   558.6s] step  1280/1762 loss 3.8227 lr 8.25e-04 norm 0.26 1686k tok/s MFU 28.6%
+[   561.7s] step  1290/1762 loss 3.8522 lr 8.05e-04 norm 0.24 1688k tok/s MFU 28.6%
+[   564.9s] step  1300/1762 loss 3.8270 lr 7.85e-04 norm 0.25 1686k tok/s MFU 28.6%
+[   565.1s]   val loss 3.8522
+[   568.2s] step  1310/1762 loss 3.8358 lr 7.65e-04 norm 0.25 1675k tok/s MFU 28.4%
+[   571.4s] step  1320/1762 loss 3.8602 lr 7.46e-04 norm 0.26 1676k tok/s MFU 28.4%
+[   574.5s] step  1330/1762 loss 3.8334 lr 7.27e-04 norm 0.25 1682k tok/s MFU 28.5%
+[   577.6s] step  1340/1762 loss 3.7977 lr 7.09e-04 norm 0.27 1679k tok/s MFU 28.5%
+[   580.7s] step  1350/1762 loss 3.8292 lr 6.91e-04 norm 0.25 1674k tok/s MFU 28.4%
+[   583.9s] step  1360/1762 loss 3.8262 lr 6.73e-04 norm 0.25 1682k tok/s MFU 28.5%
+[   587.0s] step  1370/1762 loss 3.8280 lr 6.56e-04 norm 0.26 1683k tok/s MFU 28.5%
+[   590.1s] step  1380/1762 loss 3.8213 lr 6.39e-04 norm 0.24 1684k tok/s MFU 28.5%
+[   593.2s] step  1390/1762 loss 3.8153 lr 6.22e-04 norm 0.25 1685k tok/s MFU 28.5%
+[   596.3s] step  1400/1762 loss 3.8058 lr 6.06e-04 norm 0.24 1685k tok/s MFU 28.6%
+[   596.6s]   val loss 3.8270
+[   599.7s] step  1410/1762 loss 3.8086 lr 5.90e-04 norm 0.25 1682k tok/s MFU 28.5%
+[   602.8s] step  1420/1762 loss 3.8165 lr 5.74e-04 norm 0.25 1683k tok/s MFU 28.5%
+[   605.9s] step  1430/1762 loss 3.8293 lr 5.59e-04 norm 0.26 1684k tok/s MFU 28.5%
+[   609.1s] step  1440/1762 loss 3.7812 lr 5.44e-04 norm 0.26 1684k tok/s MFU 28.5%
+[   612.2s] step  1450/1762 loss 3.7818 lr 5.29e-04 norm 0.24 1673k tok/s MFU 28.4%
+[   615.3s] step  1460/1762 loss 3.7830 lr 5.15e-04 norm 0.26 1679k tok/s MFU 28.4%
+[   618.4s] step  1470/1762 loss 3.7819 lr 5.02e-04 norm 0.23 1677k tok/s MFU 28.4%
+[   621.5s] step  1480/1762 loss 3.7684 lr 4.89e-04 norm 0.25 1674k tok/s MFU 28.4%
+[   624.7s] step  1490/1762 loss 3.7952 lr 4.76e-04 norm 0.26 1680k tok/s MFU 28.5%
+[   627.8s] step  1500/1762 loss 3.7801 lr 4.63e-04 norm 0.26 1681k tok/s MFU 28.5%
+[   628.0s]   val loss 3.8070
+[   631.1s] step  1510/1762 loss 3.7707 lr 4.51e-04 norm 0.23 1677k tok/s MFU 28.4%
+[   634.3s] step  1520/1762 loss 3.7925 lr 4.40e-04 norm 0.22 1675k tok/s MFU 28.4%
+[   637.4s] step  1530/1762 loss 3.7628 lr 4.29e-04 norm 0.25 1676k tok/s MFU 28.4%
+[   640.5s] step  1540/1762 loss 3.7810 lr 4.18e-04 norm 0.23 1678k tok/s MFU 28.4%
+[   643.6s] step  1550/1762 loss 3.7837 lr 4.08e-04 norm 0.21 1680k tok/s MFU 28.5%
+[   646.7s] step  1560/1762 loss 3.7733 lr 3.98e-04 norm 0.23 1662k tok/s MFU 28.2%
+[   649.9s] step  1570/1762 loss 3.7742 lr 3.89e-04 norm 0.22 1679k tok/s MFU 28.5%
+[   653.0s] step  1580/1762 loss 3.7799 lr 3.80e-04 norm 0.22 1681k tok/s MFU 28.5%
+[   656.1s] step  1590/1762 loss 3.7829 lr 3.72e-04 norm 0.22 1686k tok/s MFU 28.6%
+[   659.2s] step  1600/1762 loss 3.7671 lr 3.64e-04 norm 0.23 1680k tok/s MFU 28.5%
+[   659.5s]   val loss 3.7924
+[   662.6s] step  1610/1762 loss 3.7529 lr 3.56e-04 norm 0.23 1680k tok/s MFU 28.5%
+[   665.7s] step  1620/1762 loss 3.7706 lr 3.49e-04 norm 0.23 1676k tok/s MFU 28.4%
+[   668.8s] step  1630/1762 loss 3.7743 lr 3.42e-04 norm 0.21 1673k tok/s MFU 28.3%
+[   672.0s] step  1640/1762 loss 3.7748 lr 3.36e-04 norm 0.23 1670k tok/s MFU 28.3%
+[   675.1s] step  1650/1762 loss 3.7653 lr 3.31e-04 norm 0.23 1685k tok/s MFU 28.5%
+[   678.2s] step  1660/1762 loss 3.7624 lr 3.26e-04 norm 0.22 1676k tok/s MFU 28.4%
+[   681.3s] step  1670/1762 loss 3.7782 lr 3.21e-04 norm 0.24 1668k tok/s MFU 28.3%
+[   684.5s] step  1680/1762 loss 3.7685 lr 3.17e-04 norm 0.24 1679k tok/s MFU 28.4%
+[   687.6s] step  1690/1762 loss 3.7463 lr 3.13e-04 norm 0.20 1684k tok/s MFU 28.5%
+[   690.7s] step  1700/1762 loss 3.7368 lr 3.10e-04 norm 0.27 1684k tok/s MFU 28.5%
+[   691.0s]   val loss 3.7817
+[   694.1s] step  1710/1762 loss 3.7612 lr 3.07e-04 norm 0.24 1673k tok/s MFU 28.3%
+[   697.2s] step  1720/1762 loss 3.7683 lr 3.04e-04 norm 0.23 1680k tok/s MFU 28.5%
+[   700.3s] step  1730/1762 loss 3.7509 lr 3.03e-04 norm 0.23 1680k tok/s MFU 28.5%
+[   703.4s] step  1740/1762 loss 3.7642 lr 3.01e-04 norm 0.23 1686k tok/s MFU 28.6%
+[   706.6s] step  1750/1762 loss 3.7454 lr 3.00e-04 norm 0.22 1679k tok/s MFU 28.4%
+[   709.7s] step  1760/1762 loss 3.7570 lr 3.00e-04 norm 0.21 1678k tok/s MFU 28.4%
+[   710.6s]   val loss 3.7761
+[   710.8s]   sample: 'The water cycle is the period when a dry cycle is occurring.\nThe cycle is often a temporary process.\nThe cycle starts at the most stable at the very stable at the very stable at the very stable at the stable at the stable at the stable at'
+[   712.2s] --- kile-50m: 42.5M params x 512M tokens (12.1 tokens/param)
+[   712.8s] model kile-50m: 42.5M params, vocab 32768, 977 steps x 524,288 tokens, grad_accum 16
+[   722.8s] step     1/977 loss 10.4924 lr 2.00e-05 norm 8.47 52k tok/s MFU 1.6%
+[   727.1s] step    10/977 loss 9.1888 lr 2.00e-04 norm 1.86 1101k tok/s MFU 33.6%
+[   731.8s] step    20/977 loss 7.9774 lr 4.00e-04 norm 1.30 1097k tok/s MFU 33.5%
+[   736.6s] step    30/977 loss 7.3676 lr 6.00e-04 norm 1.52 1093k tok/s MFU 33.4%
+[   741.4s] step    40/977 loss 7.0644 lr 8.00e-04 norm 0.64 1090k tok/s MFU 33.3%
+[   746.2s] step    50/977 loss 6.8816 lr 1.00e-03 norm 0.63 1095k tok/s MFU 33.4%
+[   751.0s] step    60/977 loss 6.6483 lr 1.20e-03 norm 0.35 1094k tok/s MFU 33.4%
+[   755.8s] step    70/977 loss 6.6024 lr 1.40e-03 norm 0.76 1094k tok/s MFU 33.4%
+[   760.6s] step    80/977 loss 6.4540 lr 1.60e-03 norm 0.57 1097k tok/s MFU 33.5%
+[   765.4s] step    90/977 loss 6.3797 lr 1.80e-03 norm 0.31 1089k tok/s MFU 33.3%
+[   770.2s] step   100/977 loss 6.3435 lr 2.00e-03 norm 0.61 1096k tok/s MFU 33.5%
+[   775.3s]   val loss 6.3418
+[   780.1s] step   110/977 loss 6.2852 lr 2.00e-03 norm 0.53 1094k tok/s MFU 33.4%
+[   784.8s] step   120/977 loss 6.1417 lr 2.00e-03 norm 0.24 1092k tok/s MFU 33.4%
+[   789.6s] step   130/977 loss 6.0478 lr 2.00e-03 norm 0.32 1094k tok/s MFU 33.4%
+[   794.4s] step   140/977 loss 6.0149 lr 1.99e-03 norm 0.36 1089k tok/s MFU 33.3%
+[   799.2s] step   150/977 loss 5.9120 lr 1.99e-03 norm 0.28 1100k tok/s MFU 33.6%
+[   804.0s] step   160/977 loss 5.8660 lr 1.98e-03 norm 0.38 1100k tok/s MFU 33.6%
+[   808.8s] step   170/977 loss 5.8057 lr 1.97e-03 norm 0.41 1107k tok/s MFU 33.8%
+[   813.6s] step   180/977 loss 5.7411 lr 1.96e-03 norm 0.36 1089k tok/s MFU 33.3%
+[   818.3s] step   190/977 loss 5.6441 lr 1.95e-03 norm 0.42 1105k tok/s MFU 33.7%
+[   823.1s] step   200/977 loss 5.6662 lr 1.94e-03 norm 0.39 1098k tok/s MFU 33.5%
+[   823.5s]   val loss 5.6659
+[   828.3s] step   210/977 loss 5.5540 lr 1.93e-03 norm 0.31 1094k tok/s MFU 33.4%
+[   833.1s] step   220/977 loss 5.5290 lr 1.92e-03 norm 0.60 1094k tok/s MFU 33.4%
+[   837.9s] step   230/977 loss 5.4653 lr 1.91e-03 norm 0.37 1090k tok/s MFU 33.3%
+[   842.7s] step   240/977 loss 5.4258 lr 1.89e-03 norm 0.50 1094k tok/s MFU 33.4%
+[   847.5s] step   250/977 loss 5.3820 lr 1.87e-03 norm 0.53 1091k tok/s MFU 33.3%
+[   852.2s] step   260/977 loss 5.2927 lr 1.86e-03 norm 0.52 1098k tok/s MFU 33.5%
+[   857.0s] step   270/977 loss 5.2570 lr 1.84e-03 norm 0.56 1095k tok/s MFU 33.4%
+[   861.8s] step   280/977 loss 5.1778 lr 1.82e-03 norm 0.55 1104k tok/s MFU 33.7%
+[   866.6s] step   290/977 loss 5.1172 lr 1.80e-03 norm 0.43 1094k tok/s MFU 33.4%
+[   871.4s] step   300/977 loss 5.0590 lr 1.78e-03 norm 0.34 1096k tok/s MFU 33.5%
+[   871.8s]   val loss 5.0787
+[   876.6s] step   310/977 loss 5.0039 lr 1.76e-03 norm 0.45 1098k tok/s MFU 33.5%
+[   881.3s] step   320/977 loss 5.0068 lr 1.74e-03 norm 0.53 1098k tok/s MFU 33.5%
+[   886.1s] step   330/977 loss 4.9175 lr 1.71e-03 norm 0.31 1090k tok/s MFU 33.3%
+[   890.9s] step   340/977 loss 4.8697 lr 1.69e-03 norm 0.42 1089k tok/s MFU 33.3%
+[   895.7s] step   350/977 loss 4.8257 lr 1.67e-03 norm 0.33 1094k tok/s MFU 33.4%
+[   900.5s] step   360/977 loss 4.7830 lr 1.64e-03 norm 0.35 1090k tok/s MFU 33.3%
+[   905.3s] step   370/977 loss 4.7468 lr 1.61e-03 norm 0.37 1093k tok/s MFU 33.4%
+[   910.1s] step   380/977 loss 4.7387 lr 1.59e-03 norm 0.44 1091k tok/s MFU 33.3%
+[   914.9s] step   390/977 loss 4.6474 lr 1.56e-03 norm 0.48 1101k tok/s MFU 33.6%
+[   919.7s] step   400/977 loss 4.6488 lr 1.53e-03 norm 0.34 1088k tok/s MFU 33.2%
+[   920.1s]   val loss 4.6608
+[   924.8s] step   410/977 loss 4.6117 lr 1.50e-03 norm 0.36 1092k tok/s MFU 33.4%
+[   929.6s] step   420/977 loss 4.5612 lr 1.47e-03 norm 0.45 1093k tok/s MFU 33.4%
+[   934.4s] step   430/977 loss 4.5469 lr 1.44e-03 norm 0.40 1101k tok/s MFU 33.6%
+[   939.2s] step   440/977 loss 4.5061 lr 1.41e-03 norm 0.41 1098k tok/s MFU 33.5%
+[   944.0s] step   450/977 loss 4.4789 lr 1.38e-03 norm 0.49 1093k tok/s MFU 33.4%
+[   948.8s] step   460/977 loss 4.4530 lr 1.35e-03 norm 0.37 1092k tok/s MFU 33.4%
+[   953.6s] step   470/977 loss 4.4373 lr 1.32e-03 norm 0.50 1093k tok/s MFU 33.4%
+[   958.3s] step   480/977 loss 4.3665 lr 1.29e-03 norm 0.35 1091k tok/s MFU 33.3%
+[   963.1s] step   490/977 loss 4.3660 lr 1.26e-03 norm 0.42 1100k tok/s MFU 33.6%
+[   967.9s] step   500/977 loss 4.3132 lr 1.23e-03 norm 0.35 1093k tok/s MFU 33.4%
+[   968.3s]   val loss 4.3371
+[   973.1s] step   510/977 loss 4.3190 lr 1.19e-03 norm 0.35 1087k tok/s MFU 33.2%
+[   977.8s] step   520/977 loss 4.2965 lr 1.16e-03 norm 0.40 1107k tok/s MFU 33.8%
+[   982.6s] step   530/977 loss 4.2680 lr 1.13e-03 norm 0.42 1089k tok/s MFU 33.3%
+[   987.4s] step   540/977 loss 4.2558 lr 1.10e-03 norm 0.36 1102k tok/s MFU 33.6%
+[   992.2s] step   550/977 loss 4.2380 lr 1.07e-03 norm 0.52 1091k tok/s MFU 33.3%
+[   997.0s] step   560/977 loss 4.1949 lr 1.03e-03 norm 0.31 1093k tok/s MFU 33.4%
+[  1001.8s] step   570/977 loss 4.1889 lr 1.00e-03 norm 0.32 1095k tok/s MFU 33.4%
+[  1006.5s] step   580/977 loss 4.1750 lr 9.70e-04 norm 0.32 1104k tok/s MFU 33.7%
+[  1011.3s] step   590/977 loss 4.1625 lr 9.38e-04 norm 0.30 1096k tok/s MFU 33.5%
+[  1016.1s] step   600/977 loss 4.1604 lr 9.06e-04 norm 0.32 1094k tok/s MFU 33.4%
+[  1016.5s]   val loss 4.1648
+[  1021.3s] step   610/977 loss 4.1250 lr 8.75e-04 norm 0.35 1092k tok/s MFU 33.4%
+[  1026.1s] step   620/977 loss 4.1233 lr 8.44e-04 norm 0.28 1088k tok/s MFU 33.2%
+[  1030.9s] step   630/977 loss 4.1053 lr 8.13e-04 norm 0.45 1098k tok/s MFU 33.5%
+[  1035.7s] step   640/977 loss 4.0841 lr 7.83e-04 norm 0.27 1092k tok/s MFU 33.4%
+[  1040.4s] step   650/977 loss 4.0926 lr 7.53e-04 norm 0.32 1103k tok/s MFU 33.7%
+[  1045.2s] step   660/977 loss 4.0886 lr 7.23e-04 norm 0.36 1093k tok/s MFU 33.4%
+[  1050.0s] step   670/977 loss 4.0617 lr 6.94e-04 norm 0.29 1101k tok/s MFU 33.6%
+[  1054.7s] step   680/977 loss 4.0635 lr 6.66e-04 norm 0.29 1101k tok/s MFU 33.6%
+[  1059.5s] step   690/977 loss 4.0467 lr 6.38e-04 norm 0.30 1107k tok/s MFU 33.8%
+[  1064.3s] step   700/977 loss 4.0481 lr 6.11e-04 norm 0.33 1098k tok/s MFU 33.5%
+[  1064.7s]   val loss 4.0557
+[  1069.5s] step   710/977 loss 4.0355 lr 5.84e-04 norm 0.24 1085k tok/s MFU 33.2%
+[  1074.3s] step   720/977 loss 4.0133 lr 5.58e-04 norm 0.31 1090k tok/s MFU 33.3%
+[  1079.0s] step   730/977 loss 4.0168 lr 5.32e-04 norm 0.28 1105k tok/s MFU 33.8%
+[  1083.8s] step   740/977 loss 4.0105 lr 5.08e-04 norm 0.25 1097k tok/s MFU 33.5%
+[  1088.6s] step   750/977 loss 4.0062 lr 4.84e-04 norm 0.24 1096k tok/s MFU 33.5%
+[  1093.4s] step   760/977 loss 3.9697 lr 4.61e-04 norm 0.28 1090k tok/s MFU 33.3%
+[  1098.2s] step   770/977 loss 3.9947 lr 4.38e-04 norm 0.27 1093k tok/s MFU 33.4%
+[  1102.9s] step   780/977 loss 3.9547 lr 4.17e-04 norm 0.24 1098k tok/s MFU 33.5%
+[  1107.7s] step   790/977 loss 3.9877 lr 3.96e-04 norm 0.32 1095k tok/s MFU 33.4%
+[  1112.5s] step   800/977 loss 3.9539 lr 3.77e-04 norm 0.24 1089k tok/s MFU 33.3%
+[  1112.9s]   val loss 3.9834
+[  1117.7s] step   810/977 loss 3.9706 lr 3.58e-04 norm 0.33 1090k tok/s MFU 33.3%
+[  1122.5s] step   820/977 loss 3.9576 lr 3.40e-04 norm 0.26 1092k tok/s MFU 33.3%
+[  1127.3s] step   830/977 loss 3.9485 lr 3.24e-04 norm 0.25 1096k tok/s MFU 33.5%
+[  1132.0s] step   840/977 loss 3.9475 lr 3.08e-04 norm 0.23 1088k tok/s MFU 33.2%
+[  1136.8s] step   850/977 loss 3.8975 lr 2.93e-04 norm 0.23 1092k tok/s MFU 33.4%
+[  1141.6s] step   860/977 loss 3.9451 lr 2.79e-04 norm 0.24 1099k tok/s MFU 33.6%
+[  1146.4s] step   870/977 loss 3.9440 lr 2.67e-04 norm 0.23 1098k tok/s MFU 33.6%
+[  1151.2s] step   880/977 loss 3.9098 lr 2.55e-04 norm 0.23 1092k tok/s MFU 33.4%
+[  1156.0s] step   890/977 loss 3.9213 lr 2.44e-04 norm 0.23 1094k tok/s MFU 33.4%
+[  1160.8s] step   900/977 loss 3.9259 lr 2.35e-04 norm 0.26 1092k tok/s MFU 33.3%
+[  1161.1s]   val loss 3.9388
+[  1165.9s] step   910/977 loss 3.8942 lr 2.27e-04 norm 0.25 1096k tok/s MFU 33.5%
+[  1170.7s] step   920/977 loss 3.9038 lr 2.19e-04 norm 0.22 1102k tok/s MFU 33.7%
+[  1175.5s] step   930/977 loss 3.8832 lr 2.13e-04 norm 0.26 1103k tok/s MFU 33.7%
+[  1180.3s] step   940/977 loss 3.9042 lr 2.08e-04 norm 0.25 1103k tok/s MFU 33.7%
+[  1185.0s] step   950/977 loss 3.8939 lr 2.05e-04 norm 0.26 1104k tok/s MFU 33.7%
+[  1189.8s] step   960/977 loss 3.8893 lr 2.02e-04 norm 0.24 1105k tok/s MFU 33.7%
+[  1194.6s] step   970/977 loss 3.9025 lr 2.00e-04 norm 0.24 1092k tok/s MFU 33.3%
+[  1198.3s]   val loss 3.9165
+[  1198.4s]   sample: 'The water cycle is the most important step that we can take to understand is how we can improve our water footprint, our drinking water consumption, our water use, our water cycle, our water consumption, our water consumption, our water consumption, our water consumption,'
+[  1200.9s] --- kile-124m: 110.9M params x 200M tokens (1.8 tokens/param)
+[  1202.0s] model kile-124m: 110.9M params, vocab 32768, 381 steps x 524,288 tokens, grad_accum 16
+[  1214.3s] step     1/381 loss 10.5504 lr 1.50e-05 norm 14.96 43k tok/s MFU 3.3%
+[  1223.5s] step    10/381 loss 8.7759 lr 1.50e-04 norm 1.62 513k tok/s MFU 40.1%
+[  1233.7s] step    20/381 loss 7.7059 lr 3.00e-04 norm 0.81 514k tok/s MFU 40.2%
+[  1243.9s] step    30/381 loss 7.3480 lr 4.50e-04 norm 1.71 511k tok/s MFU 40.0%
+[  1254.2s] step    40/381 loss 7.0582 lr 6.00e-04 norm 0.94 511k tok/s MFU 40.0%
+[  1264.5s] step    50/381 loss 6.8984 lr 7.50e-04 norm 1.11 511k tok/s MFU 40.0%
+[  1274.7s] step    60/381 loss 6.6591 lr 9.00e-04 norm 0.69 510k tok/s MFU 40.0%
+[  1285.0s] step    70/381 loss 6.5780 lr 1.05e-03 norm 0.61 510k tok/s MFU 39.9%
+[  1295.3s] step    80/381 loss 6.4209 lr 1.20e-03 norm 0.46 510k tok/s MFU 39.9%
+[  1305.6s] step    90/381 loss 6.4987 lr 1.35e-03 norm 1.23 510k tok/s MFU 39.9%
+[  1315.9s] step   100/381 loss 6.3630 lr 1.50e-03 norm 0.60 509k tok/s MFU 39.8%
+[  1317.6s]   val loss 6.3554
+[  1327.9s] step   110/381 loss 6.2533 lr 1.50e-03 norm 0.49 508k tok/s MFU 39.8%
+[  1338.2s] step   120/381 loss 6.1637 lr 1.48e-03 norm 0.58 510k tok/s MFU 39.9%
+[  1348.6s] step   130/381 loss 6.0519 lr 1.46e-03 norm 0.32 509k tok/s MFU 39.8%
+[  1358.9s] step   140/381 loss 6.0511 lr 1.44e-03 norm 0.57 507k tok/s MFU 39.7%
+[  1369.2s] step   150/381 loss 5.9302 lr 1.40e-03 norm 0.23 508k tok/s MFU 39.8%
+[  1379.5s] step   160/381 loss 5.8692 lr 1.36e-03 norm 0.35 508k tok/s MFU 39.7%
+[  1389.8s] step   170/381 loss 5.8187 lr 1.31e-03 norm 0.30 508k tok/s MFU 39.7%
+[  1400.1s] step   180/381 loss 5.7325 lr 1.25e-03 norm 0.28 508k tok/s MFU 39.7%
+[  1410.4s] step   190/381 loss 5.6618 lr 1.19e-03 norm 0.44 510k tok/s MFU 39.9%
+[  1420.8s] step   200/381 loss 5.6230 lr 1.13e-03 norm 0.35 510k tok/s MFU 39.9%
+[  1421.6s]   val loss 5.6161
+[  1431.9s] step   210/381 loss 5.5399 lr 1.06e-03 norm 0.36 509k tok/s MFU 39.8%
+[  1442.2s] step   220/381 loss 5.4908 lr 9.86e-04 norm 0.60 509k tok/s MFU 39.8%
+[  1452.5s] step   230/381 loss 5.4230 lr 9.12e-04 norm 0.31 509k tok/s MFU 39.9%
+[  1462.8s] step   240/381 loss 5.3621 lr 8.36e-04 norm 0.44 509k tok/s MFU 39.8%
+[  1473.1s] step   250/381 loss 5.3143 lr 7.61e-04 norm 0.40 507k tok/s MFU 39.7%
+[  1483.4s] step   260/381 loss 5.2102 lr 6.86e-04 norm 0.31 508k tok/s MFU 39.8%
+[  1493.8s] step   270/381 loss 5.1744 lr 6.14e-04 norm 0.58 508k tok/s MFU 39.8%
+[  1504.1s] step   280/381 loss 5.1086 lr 5.43e-04 norm 0.30 508k tok/s MFU 39.7%
+[  1514.4s] step   290/381 loss 5.0612 lr 4.77e-04 norm 0.41 509k tok/s MFU 39.8%
+[  1524.7s] step   300/381 loss 5.0161 lr 4.14e-04 norm 0.25 509k tok/s MFU 39.9%
+[  1525.5s]   val loss 5.0298
+[  1535.8s] step   310/381 loss 4.9763 lr 3.57e-04 norm 0.33 509k tok/s MFU 39.8%
+[  1546.1s] step   320/381 loss 4.9704 lr 3.06e-04 norm 0.27 509k tok/s MFU 39.9%
+[  1556.4s] step   330/381 loss 4.9082 lr 2.61e-04 norm 0.26 508k tok/s MFU 39.7%
+[  1566.7s] step   340/381 loss 4.8777 lr 2.23e-04 norm 0.26 507k tok/s MFU 39.7%
+[  1577.0s] step   350/381 loss 4.8596 lr 1.93e-04 norm 0.26 509k tok/s MFU 39.8%
+[  1587.3s] step   360/381 loss 4.8357 lr 1.70e-04 norm 0.25 509k tok/s MFU 39.8%
+[  1597.7s] step   370/381 loss 4.8185 lr 1.56e-04 norm 0.25 508k tok/s MFU 39.7%
+[  1608.0s] step   380/381 loss 4.8209 lr 1.50e-04 norm 0.26 509k tok/s MFU 39.8%
+[  1609.8s]   val loss 4.8155
+[  1609.9s]   sample: 'The water cycle is the same way. However, the plant’s growth will have to be a great extent in many cases.\nAs a result, plants are most likely to be used in the plant and the plant that it takes for a healthy diet,'
+[  1612.8s] kile-20m: val loss 3.7761
+[  1612.8s] kile-50m: val loss 3.9165
+[  1612.8s] kile-124m: val loss 4.8155
+[  1613.0s] === part07 finished in 26.9 min (0.45 GPU-hours; multiply by your pod's $/hr for cost) ===
+[     0.0s] === part07 started 2026-12-07 17:37:40 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part07
+[     1.5s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[     8.8s] Part 6 model: val loss 3.4178, perplexity 30.5 (a uniform guess would be 32,768)
+[   140.0s] HellaSwag (10042 examples): 26.7% (random = 25%)
+[   140.0s] === part07 finished in 2.3 min (0.04 GPU-hours; multiply by your pod's $/hr for cost) ===

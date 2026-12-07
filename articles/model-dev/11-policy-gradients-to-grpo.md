@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 11 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part11/`](../../results/model-dev/part11/).
 
 ---
 
@@ -45,7 +45,7 @@ Our loop is [`kilegpt/rl.py`](../../labs/model-dev/kilegpt/rl.py). We take one g
 ### What you need
 
 - Part 8 done (`/workspace/models/qwen-sft`); Part 8's KileGPT SFT checkpoint for the box at the end
-- About {{CHECK: real Part 11 duration}} on the H100. The timing run set `GRPO_STEPS` to fit about 75 minutes.
+- About 33 minutes on the H100 for 200 steps (ours: 32.7 min). If you ran the timing run, `GRPO_STEPS` is sized for your pod; otherwise the default is 200.
 
 ### Step 1: Run it
 
@@ -55,7 +55,7 @@ tmux new -s grpo
 bash part11/run.sh
 ```
 
-✅ **You should see** two bandit lines (`P(best arm) 0.20 -> …`), then one line per GRPO step: `grpo 12/200 reward 0.41 acc 41% len 180 kl 0.0012 no-signal 38% (9s gen / 12s total)`.
+✅ **You should see** two bandit lines (`P(best arm) 0.20 -> …`), then one line per GRPO step: `grpo 12/200 reward 0.320 acc 32.0% len 102 kl 0.0071 no-signal 12% (7s gen / 8s total)` (a real line from our run).
 
 ### Step 2: Watch the right numbers
 
@@ -67,32 +67,32 @@ bash part11/run.sh
 
 ## Expected results
 
-**The bandit:** P(best arm) after 500 steps is {{RESULT: part11.bandit_no_baseline_final_p_best}} without a baseline and {{RESULT: part11.bandit_group_baseline_final_p_best}} with the group baseline. {{CHECK: expected that the baseline learns faster and more reliably. Confirm from bandit.png.}}
+**The bandit:** P(best arm) after 500 steps is 93.5% without a baseline and 92.4% with the group baseline. **Surprise: the baseline didn't help here.** Both versions found the best arm, and plain REINFORCE was slightly ahead at every checkpoint (42% vs 37% at step 100). The reason is scale, not direction. With 0/1 rewards, subtracting the group mean shrinks every update, so with the same learning rate the baseline version takes smaller steps. A baseline reduces *variance*, and in a 5-arm bandit with 8 pulls per step the variance was already low. With long text answers and noisy rewards, as in GRPO below, that variance reduction is what matters.
 
-{{FIGURE: part11/bandit.png}}
+![Probability of choosing the best bandit arm over training, with and without a baseline](../../results/model-dev/part11/bandit.png)
 
-**GRPO on GSM8K:** {{RESULT: part11.config.steps}} steps, 16 questions × 8 answers each, {{RESULT: part11.mean_step_seconds}} s per step.
+**GRPO on GSM8K:** 200 steps, 16 questions × 8 answers each, 8.5 s per step.
 
 | | First 10% of steps | Last 10% of steps |
 |---|---|---|
-| Training reward | {{RESULT: part11.train_reward_first10pct}} | {{RESULT: part11.train_reward_last10pct}} |
-| Groups with no signal | {{RESULT: part11.train_frac_groups_no_signal_first10pct}} | {{RESULT: part11.train_frac_groups_no_signal_last10pct}} |
-| Mean answer length | {{RESULT: part11.train_mean_len_first10pct}} | {{RESULT: part11.train_mean_len_last10pct}} |
-| KL to the SFT model | — | {{RESULT: part11.train_kl_last10pct}} |
+| Training reward | 0.3113 | 0.4496 |
+| Groups with no signal | 32.5% | 35.6% |
+| Mean answer length | 99.82 | 98.5 |
+| KL to the SFT model | — | 0.03 |
 
-{{FIGURE: part11/grpo_reward.png}}
+![GRPO training reward on GSM8K over training steps](../../results/model-dev/part11/grpo_reward.png)
 
-**On the 500 test problems:** {{RESULT: part11.start.accuracy}} before GRPO → **{{RESULT: part11.grpo.accuracy}}** after (format {{RESULT: part11.grpo.format_rate}}, mean length {{RESULT: part11.grpo.mean_completion_tokens}} tokens).
+**On the 500 test problems:** 33.6% before GRPO → **39.2%** after (format 99.4%, mean length 97.7 tokens).
 
-**What it means.** {{CHECK: expected a modest test-accuracy gain from GRPO, larger than DPO's, plus rising training reward and slowly rising KL. If the gain is within noise (±2 points on 500 problems is about 1 standard error), say so plainly.}}
+**What it means.** GRPO improved test accuracy by **5.6 points, from 33.6% to 39.2%**, the best score in the series. One standard error of a 500-problem difference is about 3 points, so this is roughly 2 standard errors: probably real, but modest. Training reward rose from 0.31 to 0.45, while answer length stayed flat at about 99 tokens and KL to the SFT model grew slowly to 0.03. Unlike DPO, the model got better without drifting into longer answers. About a third of groups gave no learning signal throughout (32% → 36%), which is the price of 0/1 rewards.
 
 ### Try it on KileGPT
 
-We ran the same GRPO for {{RESULT: part11.kilegpt_box.steps}} steps on our own KileGPT after its Part 8 SFT. Mean reward: **{{RESULT: part11.kilegpt_box.mean_reward}}**. Groups with no signal: **{{RESULT: part11.kilegpt_box.mean_frac_groups_no_signal}}**.
+We ran the same GRPO for 20 steps on our own KileGPT after its Part 8 SFT. Mean reward: **0.0191**. Groups with no signal: **87.8%**.
 
-{{CHECK: expected a reward of almost exactly 0 and about 100% no-signal groups. Confirm.}} When every answer in a group is wrong, every advantage is zero, and RL has nothing to amplify. That is the series' central lesson in one number: **RL sharpens abilities that pretraining created. It doesn't create them from nothing.**
+Not quite zero: KileGPT got a few answers right (at most 4.7% of a batch), so 12% of groups had *some* signal. But 88% of groups were all wrong, and 20 steps never moved the average reward above a few percent. When every answer in a group is wrong, every advantage is zero and RL has nothing to amplify. When nearly every group is like that, RL can't get started. That is the series' central lesson in one number: **RL sharpens abilities that pretraining created. It doesn't create them from nothing.**
 
-**Time and cost:** {{RESULT: part11.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 32.7 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

@@ -1,0 +1,609 @@
+{
+  "part": "part10",
+  "smoke": false,
+  "config": {
+    "smoke": false,
+    "seed": 1337,
+    "k": 4,
+    "beta": 0.1,
+    "lr": 1e-06,
+    "epochs": 2,
+    "problems": 0
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "hostname_is_runpod": true,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_count": 1,
+    "gpu_memory_gb": 85.0,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "datasets": "3.6.0",
+    "numpy": "2.2.6",
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"
+  },
+  "pairs": {
+    "problems": 2473,
+    "samples_per_problem": 4,
+    "pairs": 1233,
+    "all_right": 362,
+    "all_wrong": 878,
+    "sample_accuracy": 0.3862
+  },
+  "example_pair": {
+    "prompt": "Monday. On Thursday the gym was closed, so Oliver needed to exercise at home which took twice as much time as on Tuesday. How many hours in total have Oliver worked out during these four days?\n\nSolve the problem step by step. Then write the final answer on its own line as '#### <number>'.\nassistant\n",
+    "chosen": "On Tuesday Oliver worked out for 4 \u2013 2 = 2 hours.\nOn Wednesday he worked out twice as much as on Monday, for 2 * 2 = 4 hours.\nOn Thursday he needed twice as much as on Tuesday, for 2 * 4 = 8 hours.\nTherefore, Oliver worked out for 4 + 2 + 4 + 8 = 18 hours during the four days.\n#### 18",
+    "rejected": "Oliver worked out for 4 - 2 = 2 hours on Tuesday.\nSo, he worked out for 4 + 2 = 6 hours on Monday and Tuesday.\nHe worked out for 2 * 2 = 4 hours on Wednesday.\nAnd, he worked out for 6 * 2 = 12 hours on Thursday.\nThus, Oliver worked out for 6 + 4 + 12 = 22 hours.\n#### 22"
+  },
+  "wall_clock_seconds": 709.4,
+  "history": [
+    {
+      "step": 1,
+      "loss": 0.6931,
+      "reward_chosen": 0.0,
+      "reward_rejected": 0.0,
+      "pref_accuracy": 0.3125
+    },
+    {
+      "step": 2,
+      "loss": 0.691,
+      "reward_chosen": 0.0034,
+      "reward_rejected": -0.0013,
+      "pref_accuracy": 0.625
+    },
+    {
+      "step": 3,
+      "loss": 0.691,
+      "reward_chosen": 0.0065,
+      "reward_rejected": 0.0018,
+      "pref_accuracy": 0.5
+    },
+    {
+      "step": 4,
+      "loss": 0.6944,
+      "reward_chosen": 0.0002,
+      "reward_rejected": 0.0022,
+      "pref_accuracy": 0.4688
+    },
+    {
+      "step": 5,
+      "loss": 0.6946,
+      "reward_chosen": -0.0061,
+      "reward_rejected": -0.0035,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 6,
+      "loss": 0.6869,
+      "reward_chosen": 0.0038,
+      "reward_rejected": -0.0093,
+      "pref_accuracy": 0.5625
+    },
+    {
+      "step": 7,
+      "loss": 0.6938,
+      "reward_chosen": 0.0001,
+      "reward_rejected": 0.0007,
+      "pref_accuracy": 0.375
+    },
+    {
+      "step": 8,
+      "loss": 0.6775,
+      "reward_chosen": 0.0,
+      "reward_rejected": -0.0321,
+      "pref_accuracy": 0.7812
+    },
+    {
+      "step": 9,
+      "loss": 0.6821,
+      "reward_chosen": 0.0039,
+      "reward_rejected": -0.0191,
+      "pref_accuracy": 0.625
+    },
+    {
+      "step": 10,
+      "loss": 0.6856,
+      "reward_chosen": 0.0033,
+      "reward_rejected": -0.0136,
+      "pref_accuracy": 0.5625
+    },
+    {
+      "step": 11,
+      "loss": 0.6843,
+      "reward_chosen": -0.0044,
+      "reward_rejected": -0.0238,
+      "pref_accuracy": 0.625
+    },
+    {
+      "step": 12,
+      "loss": 0.6841,
+      "reward_chosen": -0.004,
+      "reward_rejected": -0.0254,
+      "pref_accuracy": 0.5
+    },
+    {
+      "step": 13,
+      "loss": 0.7065,
+      "reward_chosen": -0.0363,
+      "reward_rejected": -0.0126,
+      "pref_accuracy": 0.4375
+    },
+    {
+      "step": 14,
+      "loss": 0.6916,
+      "reward_chosen": -0.0421,
+      "reward_rejected": -0.0484,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 15,
+      "loss": 0.6734,
+      "reward_chosen": -0.0307,
+      "reward_rejected": -0.0748,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 16,
+      "loss": 0.6485,
+      "reward_chosen": -0.0104,
+      "reward_rejected": -0.1054,
+      "pref_accuracy": 0.7812
+    },
+    {
+      "step": 17,
+      "loss": 0.6686,
+      "reward_chosen": -0.0138,
+      "reward_rejected": -0.0695,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 18,
+      "loss": 0.6669,
+      "reward_chosen": -0.0302,
+      "reward_rejected": -0.0881,
+      "pref_accuracy": 0.75
+    },
+    {
+      "step": 19,
+      "loss": 0.6551,
+      "reward_chosen": -0.0367,
+      "reward_rejected": -0.1262,
+      "pref_accuracy": 0.625
+    },
+    {
+      "step": 20,
+      "loss": 0.687,
+      "reward_chosen": -0.0806,
+      "reward_rejected": -0.1057,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 21,
+      "loss": 0.6872,
+      "reward_chosen": -0.0908,
+      "reward_rejected": -0.1135,
+      "pref_accuracy": 0.5312
+    },
+    {
+      "step": 22,
+      "loss": 0.6714,
+      "reward_chosen": -0.0617,
+      "reward_rejected": -0.1164,
+      "pref_accuracy": 0.5
+    },
+    {
+      "step": 23,
+      "loss": 0.6825,
+      "reward_chosen": -0.1139,
+      "reward_rejected": -0.1507,
+      "pref_accuracy": 0.5625
+    },
+    {
+      "step": 24,
+      "loss": 0.698,
+      "reward_chosen": -0.1047,
+      "reward_rejected": -0.1055,
+      "pref_accuracy": 0.5312
+    },
+    {
+      "step": 25,
+      "loss": 0.6838,
+      "reward_chosen": -0.112,
+      "reward_rejected": -0.1466,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 26,
+      "loss": 0.6497,
+      "reward_chosen": -0.0893,
+      "reward_rejected": -0.2006,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 27,
+      "loss": 0.6257,
+      "reward_chosen": -0.1318,
+      "reward_rejected": -0.2965,
+      "pref_accuracy": 0.75
+    },
+    {
+      "step": 28,
+      "loss": 0.6321,
+      "reward_chosen": -0.1118,
+      "reward_rejected": -0.2641,
+      "pref_accuracy": 0.6875
+    },
+    {
+      "step": 29,
+      "loss": 0.6412,
+      "reward_chosen": -0.1157,
+      "reward_rejected": -0.2411,
+      "pref_accuracy": 0.6875
+    },
+    {
+      "step": 30,
+      "loss": 0.6574,
+      "reward_chosen": -0.1605,
+      "reward_rejected": -0.2563,
+      "pref_accuracy": 0.7188
+    },
+    {
+      "step": 31,
+      "loss": 0.5832,
+      "reward_chosen": -0.1444,
+      "reward_rejected": -0.4232,
+      "pref_accuracy": 0.75
+    },
+    {
+      "step": 32,
+      "loss": 0.6149,
+      "reward_chosen": -0.1422,
+      "reward_rejected": -0.3293,
+      "pref_accuracy": 0.8125
+    },
+    {
+      "step": 33,
+      "loss": 0.5943,
+      "reward_chosen": -0.2192,
+      "reward_rejected": -0.4849,
+      "pref_accuracy": 0.7812
+    },
+    {
+      "step": 34,
+      "loss": 0.6178,
+      "reward_chosen": -0.2736,
+      "reward_rejected": -0.4904,
+      "pref_accuracy": 0.6875
+    },
+    {
+      "step": 35,
+      "loss": 0.5917,
+      "reward_chosen": -0.238,
+      "reward_rejected": -0.5328,
+      "pref_accuracy": 0.75
+    },
+    {
+      "step": 36,
+      "loss": 0.6187,
+      "reward_chosen": -0.2597,
+      "reward_rejected": -0.4774,
+      "pref_accuracy": 0.625
+    },
+    {
+      "step": 37,
+      "loss": 0.6678,
+      "reward_chosen": -0.337,
+      "reward_rejected": -0.466,
+      "pref_accuracy": 0.625
+    },
+    {
+      "step": 38,
+      "loss": 0.6014,
+      "reward_chosen": -0.2959,
+      "reward_rejected": -0.6026,
+      "pref_accuracy": 0.5938
+    },
+    {
+      "step": 39,
+      "loss": 0.4231,
+      "reward_chosen": -0.1635,
+      "reward_rejected": -0.9358,
+      "pref_accuracy": 0.875
+    },
+    {
+      "step": 40,
+      "loss": 0.4014,
+      "reward_chosen": -0.2089,
+      "reward_rejected": -1.1096,
+      "pref_accuracy": 0.875
+    },
+    {
+      "step": 41,
+      "loss": 0.34,
+      "reward_chosen": -0.1676,
+      "reward_rejected": -1.2066,
+      "pref_accuracy": 1.0
+    },
+    {
+      "step": 42,
+      "loss": 0.2718,
+      "reward_chosen": -0.1658,
+      "reward_rejected": -1.4928,
+      "pref_accuracy": 1.0
+    },
+    {
+      "step": 43,
+      "loss": 0.2917,
+      "reward_chosen": -0.09,
+      "reward_rejected": -1.4212,
+      "pref_accuracy": 1.0
+    },
+    {
+      "step": 44,
+      "loss": 0.4621,
+      "reward_chosen": -0.4601,
+      "reward_rejected": -1.3438,
+      "pref_accuracy": 0.8125
+    },
+    {
+      "step": 45,
+      "loss": 0.2995,
+      "reward_chosen": -0.3383,
+      "reward_rejected": -1.7878,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 46,
+      "loss": 0.321,
+      "reward_chosen": -0.3432,
+      "reward_rejected": -1.6891,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 47,
+      "loss": 0.3574,
+      "reward_chosen": -0.2897,
+      "reward_rejected": -1.4205,
+      "pref_accuracy": 0.8438
+    },
+    {
+      "step": 48,
+      "loss": 0.327,
+      "reward_chosen": -0.3733,
+      "reward_rejected": -1.6184,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 49,
+      "loss": 0.2988,
+      "reward_chosen": -0.2373,
+      "reward_rejected": -1.6219,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 50,
+      "loss": 0.2689,
+      "reward_chosen": -0.2425,
+      "reward_rejected": -1.7992,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 51,
+      "loss": 0.2423,
+      "reward_chosen": -0.2711,
+      "reward_rejected": -1.8017,
+      "pref_accuracy": 1.0
+    },
+    {
+      "step": 52,
+      "loss": 0.2557,
+      "reward_chosen": -0.3273,
+      "reward_rejected": -2.008,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 53,
+      "loss": 0.2694,
+      "reward_chosen": -0.4481,
+      "reward_rejected": -2.098,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 54,
+      "loss": 0.2609,
+      "reward_chosen": -0.3155,
+      "reward_rejected": -1.91,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 55,
+      "loss": 0.2714,
+      "reward_chosen": -0.4779,
+      "reward_rejected": -2.0428,
+      "pref_accuracy": 1.0
+    },
+    {
+      "step": 56,
+      "loss": 0.2531,
+      "reward_chosen": -0.3743,
+      "reward_rejected": -2.1508,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 57,
+      "loss": 0.2144,
+      "reward_chosen": -0.3041,
+      "reward_rejected": -2.5635,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 58,
+      "loss": 0.2533,
+      "reward_chosen": -0.7808,
+      "reward_rejected": -2.8114,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 59,
+      "loss": 0.2786,
+      "reward_chosen": -0.4576,
+      "reward_rejected": -2.0873,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 60,
+      "loss": 0.2725,
+      "reward_chosen": -0.6204,
+      "reward_rejected": -2.7517,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 61,
+      "loss": 0.2852,
+      "reward_chosen": -0.5047,
+      "reward_rejected": -2.4744,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 62,
+      "loss": 0.2771,
+      "reward_chosen": -0.5077,
+      "reward_rejected": -2.608,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 63,
+      "loss": 0.2505,
+      "reward_chosen": -0.4902,
+      "reward_rejected": -2.2558,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 64,
+      "loss": 0.247,
+      "reward_chosen": -0.6442,
+      "reward_rejected": -2.4204,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 65,
+      "loss": 0.2359,
+      "reward_chosen": -0.6355,
+      "reward_rejected": -2.8065,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 66,
+      "loss": 0.2578,
+      "reward_chosen": -0.6232,
+      "reward_rejected": -2.5813,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 67,
+      "loss": 0.2071,
+      "reward_chosen": -0.6766,
+      "reward_rejected": -3.0317,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 68,
+      "loss": 0.1719,
+      "reward_chosen": -0.5347,
+      "reward_rejected": -3.2928,
+      "pref_accuracy": 0.9375
+    },
+    {
+      "step": 69,
+      "loss": 0.1801,
+      "reward_chosen": -0.543,
+      "reward_rejected": -3.0931,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 70,
+      "loss": 0.1903,
+      "reward_chosen": -0.5133,
+      "reward_rejected": -3.2918,
+      "pref_accuracy": 1.0
+    },
+    {
+      "step": 71,
+      "loss": 0.1613,
+      "reward_chosen": -0.6278,
+      "reward_rejected": -3.327,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 72,
+      "loss": 0.194,
+      "reward_chosen": -0.6786,
+      "reward_rejected": -2.9621,
+      "pref_accuracy": 1.0
+    },
+    {
+      "step": 73,
+      "loss": 0.1891,
+      "reward_chosen": -0.53,
+      "reward_rejected": -2.8404,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 74,
+      "loss": 0.2253,
+      "reward_chosen": -0.5612,
+      "reward_rejected": -3.3525,
+      "pref_accuracy": 0.9062
+    },
+    {
+      "step": 75,
+      "loss": 0.1638,
+      "reward_chosen": -0.8138,
+      "reward_rejected": -3.5846,
+      "pref_accuracy": 0.9688
+    },
+    {
+      "step": 76,
+      "loss": 0.1667,
+      "reward_chosen": -0.7451,
+      "reward_rejected": -3.1699,
+      "pref_accuracy": 0.9375
+    }
+  ],
+  "final_pref_accuracy": 0.9375,
+  "final_margin": 2.4248,
+  "final_reward_chosen": -0.7451,
+  "final_reward_rejected": -3.1699,
+  "steps": 76,
+  "dpo": {
+    "n": 500,
+    "accuracy": 0.232,
+    "accuracy_lenient": 0.234,
+    "format_rate": 0.97,
+    "mean_completion_tokens": 136.9,
+    "examples": [
+      {
+        "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+        "gold": "18",
+        "completion": "First find the total number of eggs the ducks lay: 16 eggs/day * 3 days/week = 48 eggs/week\nThen subtract the number of eggs she eats to find the number of eggs she keeps for sale: 48 eggs/week - 3 eggs/week - 4 eggs/week = 30 eggs/week\nThen multiply the number of eggs she sells by the price she charges to find her revenue from selling eggs: 30 eggs/week * $2/egg = $60/week\nThen subtract her expenses to find her net income from selling eggs: $60/week - $2/week - $3/week = $35/week\nThen add her net income to the number of eggs she sells to find her total income: $35/week + 30 eggs/week = $65/week\n#### 65",
+        "strict_correct": false
+      },
+      {
+        "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?",
+        "gold": "70000",
+        "completion": "The value of the house after the repairs is 150/100*80000=$120000\nSo the total value of the house is 120000+50000=$170000\nSo he makes a profit of 170000-80000=$90000\n#### 90000",
+        "strict_correct": false
+      },
+      {
+        "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+        "gold": "540",
+        "completion": "He runs 3 sprints 3 times a week so that\u2019s 3*3 = 9 sprints per week\nEach sprint is 60 meters so that\u2019s 60*9 = 540 meters per week\n#### 540",
+        "strict_correct": true
+      }
+    ]
+  }
+}

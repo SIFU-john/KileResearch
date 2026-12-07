@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 10 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part10/`](../../results/model-dev/part10/).
 
 ---
 
@@ -42,7 +42,7 @@ The rewards here are the paper's **implicit rewards**: no reward model exists, b
 ### What you need
 
 - Part 8 done (`/workspace/models/qwen-sft`)
-- About {{CHECK: real Part 10 duration}} on the H100, mostly spent sampling
+- About 12 minutes on the H100 (ours: 11.8 min), mostly spent sampling
 
 ### Step 1: Build pairs and train
 
@@ -57,7 +57,7 @@ bash part10/run.sh
 
 Open `results/model-dev/part10/dpo_curves.png`.
 
-✅ **You should see** the chosen answers' implicit reward rising above the rejected answers'. {{CHECK: in many DPO runs *both* go down, with rejected falling faster. Describe what ours does.}}
+✅ **You should see** the chosen answers' implicit reward rising above the rejected answers'. In our run, both rewards fell. The chosen answers ended at −0.75 and the rejected ones at −3.17. DPO only cares about the *gap*, and it can widen that gap by making both answers less likely, as long as the rejected one drops faster. This is common in DPO runs, and it comes back to bite us below.
 
 ### Step 3: Read one pair
 
@@ -67,22 +67,30 @@ Open `results/model-dev/part10/dpo_curves.png`.
 
 ## Expected results
 
-**Pairs:** from {{RESULT: part10.pairs.problems}} problems × {{RESULT: part10.pairs.samples_per_problem}} samples (sample accuracy {{RESULT: part10.pairs.sample_accuracy}}), we kept **{{RESULT: part10.pairs.pairs}} pairs**. {{RESULT: part10.pairs.all_right}} problems were always right and {{RESULT: part10.pairs.all_wrong}} always wrong, so they gave no pair.
+**Pairs:** from 2,473 problems × 4 samples (sample accuracy 38.6%), we kept **1,233 pairs**. 362 problems were always right and 878 always wrong, so they gave no pair.
 
-**Training:** {{RESULT: part10.steps}} steps. At the end, the model preferred the chosen answer in {{RESULT: part10.final_pref_accuracy}} of a batch's pairs, with a reward margin of {{RESULT: part10.final_margin}}.
+**Training:** 76 steps. At the end, the model preferred the chosen answer in 93.8% of a batch's pairs, with a reward margin of 2.425.
 
-{{FIGURE: part10/dpo_curves.png}}
+![DPO implicit rewards of chosen and rejected answers during training](../../results/model-dev/part10/dpo_curves.png)
 
 **Did it help?** On the same 500 test problems:
 
 | Model | Accuracy | Format | Mean length |
 |---|---|---|---|
-| SFT (Part 9) | {{RESULT: part09.eval.sft.accuracy}} | {{RESULT: part09.eval.sft.format_rate}} | {{RESULT: part09.eval.sft.mean_completion_tokens}} |
-| SFT + DPO | {{RESULT: part10.dpo.accuracy}} | {{RESULT: part10.dpo.format_rate}} | {{RESULT: part10.dpo.mean_completion_tokens}} |
+| SFT (Part 9) | 33.6% | 99.0% | 93.7 |
+| SFT + DPO | 23.2% | 97.0% | 136.9 |
 
-**What it means.** {{CHECK: expected a small gain or none. DPO here learns from a fixed set of pairs collected once (offline), so it can't explore new answers. If accuracy didn't move, or dropped, say so and explain: preference accuracy on training pairs can rise while test accuracy stays flat, which is the classic sign of a model learning the pairs rather than the skill.}}
+**What it means.** **DPO made the model worse.** Test accuracy fell 10.4 points, from 33.6% to 23.2%, far more than the roughly 3 points of noise in a 500-problem comparison. Answers also got about 46% longer (94 → 137 tokens). At the same time, the training metrics looked excellent: the model preferred the right answer in 94% of training pairs.
 
-**Time and cost:** {{RESULT: part10.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+That contrast is the lesson. Our interpretation:
+
+- **The training numbers measured the pairs, not the skill.** DPO learned to tell our 1,233 particular pairs apart. That doesn't mean it got better at maths.
+- **Both answers lost probability.** The model pushed probability away from its *own* typical answers, both right and wrong, and drifted towards longer, less careful solutions. For example, its answer to the first test problem starts by multiplying 16 eggs by "3 days/week" for no reason.
+- **The pairs were collected once (offline).** Nothing in training checked whether the new answers were still right.
+
+We kept DPO's default-looking settings (β = 0.1, learning rate 10⁻⁶, 2 epochs) on purpose. Stronger regularization, such as a higher β, one epoch, or adding an SFT loss on the chosen answers, usually helps. Online RL, where the model is re-scored as it changes, avoids the problem entirely. That's Part 11.
+
+**Time and cost:** 11.8 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

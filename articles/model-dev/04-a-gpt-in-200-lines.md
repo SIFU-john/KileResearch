@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 4 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part04/`](../../results/model-dev/part04/).
 
 ---
 
@@ -75,20 +75,20 @@ Open `results/model-dev/part04/overfit_one_batch.png`.
 
 | Piece | Parameters |
 |---|---|
-| Token embedding (shared with the output layer) | {{RESULT: part04.n_params_token_embedding}} |
-| Position embedding | {{RESULT: part04.n_params_position_embedding}} |
-| One block | {{RESULT: part04.n_params_per_block}} (attention {{RESULT: part04.n_params_attention_per_block}}, MLP {{RESULT: part04.n_params_mlp_per_block}}) |
-| **Total** | **{{RESULT: part04.n_params}}** |
+| Token embedding (shared with the output layer) | 25,165,824 |
+| Position embedding | 786,432 |
+| One block | 7,080,960 (attention 2,359,296, MLP 4,718,592) |
+| **Total** | **110,925,312** |
 
-{{CHECK: the preset is named 124M after GPT-2, but with our 32,768-token vocabulary (GPT-2 has 50,257) the total should come out nearer 110M. State the real number plainly.}} Notice that the MLP holds about twice as many parameters as attention in every block.
+The preset is named after GPT-2's 124M model, but with our 32,768-token vocabulary (GPT-2 has 50,257) KileGPT has **110.9M parameters**. The difference is almost all in the embedding table. Notice that the MLP holds about twice as many parameters as attention in every block.
 
-**Sanity checks:** input `{{RESULT: part04.input_shape}}` → logits `{{RESULT: part04.logits_shape}}`. Initial loss **{{RESULT: part04.initial_loss}}** vs ln(V) = {{RESULT: part04.ln_vocab}}. Overfitting one batch for {{RESULT: part04.overfit_steps}} steps took the loss from {{RESULT: part04.overfit_loss_start}} to **{{RESULT: part04.overfit_loss_end}}**.
+**Sanity checks:** input `16×1024` → logits `16×1024×32768`. Initial loss **10.55** vs ln(V) = 10.4. Overfitting one batch for 100 steps took the loss from 10.55 to **3.507**.
 
-{{FIGURE: part04/overfit_one_batch.png}}
+![Training loss falling while KileGPT memorizes a single batch](../../results/model-dev/part04/overfit_one_batch.png)
 
-**What it means.** {{CHECK: expected that the initial loss lands within a few tenths of ln(V) and that the overfit loss falls by several units. If not, investigate before Part 6.}} Both checks pass, so the plumbing works. Whether it learns *general* patterns is Part 6's job.
+**What it means.** The first loss, 10.55, is just 0.16 above the ideal ln(32,768) = 10.40, so the model starts out almost perfectly unsure, as it should. In 100 steps on one repeated batch the loss fell by 7 units, to 3.51, so gradients flow through every layer. Both checks pass, so the plumbing works. Whether it learns *general* patterns is Part 6's job.
 
-**Time and cost:** {{RESULT: part04.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 9 s of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

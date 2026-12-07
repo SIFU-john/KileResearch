@@ -1,0 +1,13 @@
+[     0.0s] === part09 started 2026-12-07 18:16:07 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part09
+[     1.5s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[     4.0s] parser tests: 10/10 passed
+[     4.0s] evaluating base: Qwen/Qwen2.5-0.5B
+[    84.4s]   eval on 500: strict acc 1.0%, lenient 23.6%, format 4.0%, mean len 411.4 tokens
+[    84.5s] evaluating sft: /workspace/models/qwen-sft
+[   153.8s]   eval on 500: strict acc 33.6%, lenient 33.6%, format 99.0%, mean len 93.7 tokens
+[   237.2s] sampling: {'problems': 200, 'k': 8, 'pass_at_1_sampled': 0.3463, 'pass_at_k': 0.765, 'frac_all_wrong': 0.235, 'frac_all_right': 0.04, 'frac_mixed': 0.725}
+[   237.2s] evaluating instruct: Qwen/Qwen2.5-0.5B-Instruct
+[   315.3s]   eval on 500: strict acc 0.0%, lenient 45.6%, format 0.0%, mean len 305.6 tokens
+[   315.4s] === part09 finished in 5.3 min (0.09 GPU-hours; multiply by your pod's $/hr for cost) ===

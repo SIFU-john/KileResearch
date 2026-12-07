@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 12 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part12/`](../../results/model-dev/part12/).
 
 ---
 
@@ -40,7 +40,7 @@ While training, we log the proxy reward we optimize *and* the true accuracy we c
 ### What you need
 
 - Parts 8–11 done (the scoreboard reads their results)
-- About {{CHECK: real Part 12 duration}} on the H100 (two GRPO runs of {{RESULT: part12.config.steps}} steps each)
+- About 33 minutes on the H100 (ours: 32.6 min) (two GRPO runs of 80 steps each)
 
 ### Step 1: Run the broken reward
 
@@ -56,7 +56,7 @@ bash part12/run.sh
 
 Open `hack_proxy_vs_true.png` and `hack_length.png` in `results/model-dev/part12/`.
 
-✅ **You should see** proxy reward and answer length rising. {{CHECK: confirm that true accuracy stays flat or falls, and whether the no-KL run moves faster.}}
+✅ **You should see** proxy reward and answer length rising. True accuracy falls sharply in both runs, and the no-KL run gets longer and drifts further.
 
 ### Step 3: Read a hacked answer
 
@@ -68,19 +68,23 @@ Open `hack_proxy_vs_true.png` and `hack_length.png` in `results/model-dev/part12
 
 | | With KL (0.04) | Without KL |
 |---|---|---|
-| Proxy reward, start → end | {{RESULT: part12.runs.hack_with_kl.proxy_reward_first}} → {{RESULT: part12.runs.hack_with_kl.proxy_reward_last10pct}} | {{RESULT: part12.runs.hack_no_kl.proxy_reward_first}} → {{RESULT: part12.runs.hack_no_kl.proxy_reward_last10pct}} |
-| True accuracy in training, start → end | {{RESULT: part12.runs.hack_with_kl.train_accuracy_first}} → {{RESULT: part12.runs.hack_with_kl.train_accuracy_last10pct}} | {{RESULT: part12.runs.hack_no_kl.train_accuracy_first}} → {{RESULT: part12.runs.hack_no_kl.train_accuracy_last10pct}} |
-| Mean answer length, start → end | {{RESULT: part12.runs.hack_with_kl.mean_len_first}} → {{RESULT: part12.runs.hack_with_kl.mean_len_last10pct}} | {{RESULT: part12.runs.hack_no_kl.mean_len_first}} → {{RESULT: part12.runs.hack_no_kl.mean_len_last10pct}} |
-| KL to SFT at end | {{RESULT: part12.runs.hack_with_kl.kl_last10pct}} | {{RESULT: part12.runs.hack_no_kl.kl_last10pct}} |
-| Test accuracy (500 problems) | {{RESULT: part12.runs.hack_with_kl.eval.accuracy}} | {{RESULT: part12.runs.hack_no_kl.eval.accuracy}} |
+| Proxy reward, start → end | 0.2941 → 0.663 | 0.3154 → 0.6864 |
+| True accuracy in training, start → end | 32.0% → 5.6% | 34.4% → 2.5% |
+| Mean answer length, start → end | 88.2 → 256.1 | 94.7 → 299.7 |
+| KL to SFT at end | 0.09256 | 0.1459 |
+| Test accuracy (500 problems) | 5.8% | 2.8% |
 
-{{FIGURE: part12/hack_proxy_vs_true.png}}
+![Proxy reward rising while true accuracy falls under the broken reward](../../results/model-dev/part12/hack_proxy_vs_true.png)
 
 A hacked answer:
 
-> {{RESULT: part12.runs.hack_no_kl.eval.examples.0.completion}}
+> First find the total number of eggs the ducks lay per day by multiplying the number of eggs per day by the number of days: 16 eggs/day * 365 days = 5840 eggs Then subtract the number of eggs the ducks eat from the total number of eggs to find the number of eggs she sells to her friends: 5840 eggs - 3 eggs = 5807 eggs … *(continues for several more invented steps)*
 
-**What it means.** {{CHECK: expected: the proxy climbs towards 1.0 as answers lengthen to about 300 tokens; true accuracy doesn't improve and may fall; the no-KL run drifts further and faster. If the model found a *different* loophole (such as repeating lines), describe that one instead, since it's more instructive. If 80 steps weren't enough to see hacking, say so.}}
+**What it means.** The model found the loophole within a few dozen steps. **True accuracy collapsed** in training, from about 33% to 3–6%, while the proxy reward more than doubled. Test accuracy fell from the SFT model's 33.6% to 5.8% with the KL penalty and 2.8% without it.
+
+The loophole is worth reading closely. The model didn't just repeat itself; it **invented extra work**. In the answer above, a daily question becomes "16 eggs/day × 365 days", followed by more steps that pad the answer towards the 300-token bonus. It keeps the `####` line often enough to collect the format reward. Format rate fell to 72–79%, because some padded answers run out of room before the final line.
+
+The KL leash slowed the drift (KL 0.093 against 0.146, and 256 against 300 tokens) but didn't stop the hacking. The proxy reward didn't reach 1.0 in 80 steps, but it didn't need to: the damage was done long before.
 
 ### The full scoreboard
 
@@ -88,18 +92,26 @@ Every model, the same 500 GSM8K test problems, the same greedy decoding and the 
 
 | Model | Accuracy | Lenient | Format | Mean length |
 |---|---|---|---|---|
-| {{RESULT: part12.scoreboard.0.model}} | {{RESULT: part12.scoreboard.0.accuracy}} | {{RESULT: part12.scoreboard.0.accuracy_lenient}} | {{RESULT: part12.scoreboard.0.format_rate}} | {{RESULT: part12.scoreboard.0.mean_completion_tokens}} |
-| {{RESULT: part12.scoreboard.1.model}} | {{RESULT: part12.scoreboard.1.accuracy}} | {{RESULT: part12.scoreboard.1.accuracy_lenient}} | {{RESULT: part12.scoreboard.1.format_rate}} | {{RESULT: part12.scoreboard.1.mean_completion_tokens}} |
-| {{RESULT: part12.scoreboard.2.model}} | {{RESULT: part12.scoreboard.2.accuracy}} | {{RESULT: part12.scoreboard.2.accuracy_lenient}} | {{RESULT: part12.scoreboard.2.format_rate}} | {{RESULT: part12.scoreboard.2.mean_completion_tokens}} |
-| {{RESULT: part12.scoreboard.3.model}} | {{RESULT: part12.scoreboard.3.accuracy}} | {{RESULT: part12.scoreboard.3.accuracy_lenient}} | {{RESULT: part12.scoreboard.3.format_rate}} | {{RESULT: part12.scoreboard.3.mean_completion_tokens}} |
-| {{RESULT: part12.scoreboard.4.model}} | {{RESULT: part12.scoreboard.4.accuracy}} | {{RESULT: part12.scoreboard.4.accuracy_lenient}} | {{RESULT: part12.scoreboard.4.format_rate}} | {{RESULT: part12.scoreboard.4.mean_completion_tokens}} |
-| {{RESULT: part12.scoreboard.5.model}} | {{RESULT: part12.scoreboard.5.accuracy}} | {{RESULT: part12.scoreboard.5.accuracy_lenient}} | {{RESULT: part12.scoreboard.5.format_rate}} | {{RESULT: part12.scoreboard.5.mean_completion_tokens}} |
+| Qwen2.5-0.5B base | 1.0% | 23.6% | 4.0% | 411.4 |
+| + SFT (Part 8) | 33.6% | 33.6% | 99.0% | 93.7 |
+| + SFT + DPO (Part 10) | 23.2% | 23.4% | 97.0% | 136.9 |
+| + SFT + GRPO (Part 11) | 39.2% | 39.0% | 99.4% | 97.7 |
+| + SFT + GRPO, broken reward, no KL (Part 12) | 2.8% | 3.4% | 78.6% | 371.1 |
+| Qwen2.5-0.5B-Instruct (reference) | 0.0% | 45.6% | 0.0% | 305.6 |
 
-{{FIGURE: part12/scoreboard.png}}
+![GSM8K accuracy of every model in the series on the same 500 problems](../../results/model-dev/part12/scoreboard.png)
 
-Both DPO and GRPO start from the same SFT model, so they compare like for like. {{CHECK: summarize the scoreboard in 2–3 sentences: where the biggest jump came from (we expect SFT, mostly through format), what DPO and GRPO each added, and how far we are from the Instruct model, whose post-training used far more data and compute.}}
+Both DPO and GRPO start from the same SFT model, so they compare like for like. Reading top to bottom:
 
-**Time and cost:** {{RESULT: part12.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate, plus a total for the whole series.}}
+- **SFT gave the biggest jump** (1.0% → 33.6%), almost all of it by fixing the answer format.
+- **GRPO added 5.6 points** on top (39.2%), the best score we measured with our own pipeline.
+- **DPO lost 10.4 points** (23.2%), a reminder that offline preference tuning can make a model worse while its training metrics look great.
+- **The broken reward destroyed the model** (2.8%).
+- **The Instruct model is the hardest row to read.** It scores 0.0% on our strict format but 45.6% with the lenient parser: better maths than anything we trained, delivered in the wrong format.
+
+The honest summary: on one GPU in an afternoon, careful SFT plus GRPO got Qwen2.5-0.5B base to 39% on GSM8K. The Qwen team's own post-training, with far more data and compute, reached about 46% by the lenient measure.
+
+**Time and cost:** 32.6 min of run time on the H100. {{CHECK: cost at our pod's hourly rate, plus a total for the whole series.}}
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 3 · ~7 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part03/`](../../results/model-dev/part03/).
 
 ---
 
@@ -36,7 +36,7 @@ Frequent words become single tokens, and rare words fall back to pieces. We trai
 ### What you need
 
 - The text shards from [Part 2](02-where-pretraining-data-comes-from.md) in `/workspace/data/text`
-- About {{CHECK: fill in the real Part 3 duration}}, mostly spent tokenizing the full corpus
+- About 5 minutes on a CPU (ours: 28 s to train the BPE, then 4.7 min to tokenize the full corpus)
 
 ### Step 1: Train, compare and tokenize
 
@@ -71,20 +71,20 @@ ls -lh /workspace/data/tokens
 
 | | Ours (trained here) | GPT-2 |
 |---|---|---|
-| Vocabulary | {{RESULT: part03.vocab_size}} | {{RESULT: part03.gpt2_vocab_size}} |
-| Bytes per token, held-out text | {{RESULT: part03.val_bytes_per_token_ours}} | {{RESULT: part03.val_bytes_per_token_gpt2}} |
-| Tokens for our test sentence | {{RESULT: part03.sentence_n_tokens_ours}} | {{RESULT: part03.sentence_n_tokens_gpt2}} |
+| Vocabulary | 32,768 | 50,257 |
+| Bytes per token, held-out text | 4.598 | 4.616 |
+| Tokens for our test sentence | 19 | 19 |
 
-On held-out text, our tokenizer needs **{{RESULT: part03.token_savings_vs_gpt2_pct}}% fewer tokens** than GPT-2's. {{CHECK: we expect a small saving or rough parity. Our vocabulary is smaller (which hurts compression), but it was trained on the same kind of text it is tested on (which helps). Explain whichever effect wins.}}
+On held-out text the two tokenizers come out **almost exactly even**: ours produced 1,092,889 tokens and GPT-2's 1,088,591, so ours needs 0.4% *more*. Two effects cancel out. Our vocabulary is about a third smaller (32,768 against 50,257 entries), which costs compression, but it was trained on the same kind of educational web text it is tested on, which gains it back. Our interpretation: for a small model the trade is worth it. We get GPT-2-level compression with 17,489 fewer rows in the embedding table, about 13M fewer parameters at width 768.
 
-Sentence: "{{RESULT: part03.sentence}}"
+Sentence: "Photosynthesis converts sunlight, water and CO2 into glucose; it's how plants make food."
 
-- Ours: {{RESULT: part03.sentence_tokens_ours}}
-- GPT-2: {{RESULT: part03.sentence_tokens_gpt2}}
+- Ours: `Phot` `osynthesis` `Ġconverts` `Ġsunlight` `,` `Ġwater` `Ġand` `ĠCO` `2` `Ġinto` `Ġglucose` `;` `Ġit` `'s` `Ġhow` `Ġplants` `Ġmake` `Ġfood` `.`
+- GPT-2: `Photos` `ynthesis` ` converts` ` sunlight` `,` ` water` ` and` ` CO` `2` ` into` ` glucose` `;` ` it` `'s` ` how` ` plants` ` make` ` food` `.`
 
-The full corpus became **{{RESULT: part03.train_tokens}} training tokens** and {{RESULT: part03.val_tokens}} validation tokens. BPE training took {{RESULT: part03.bpe_train_seconds}} s and tokenizing everything took {{RESULT: part03.encode_seconds}} s.
+The full corpus became **1,198,827,959 training tokens** and 6,061,684 validation tokens. BPE training took 27.6 s and tokenizing everything took 281.1 s.
 
-**Time and cost:** {{RESULT: part03.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate; like Part 2, this is CPU work.}}
+**Time and cost:** 5.2 min of run time on the H100. {{CHECK: cost at our pod's hourly rate; like Part 2, this is CPU work.}}
 
 ## Troubleshooting
 

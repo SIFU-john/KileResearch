@@ -1,0 +1,15 @@
+[     0.0s] === part10 started 2026-12-07 18:27:01 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part10
+[     1.4s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[   584.2s]   pairs: 1233 usable of 2473 problems (362 all-right, 878 all-wrong); sample acc 38.6%
+[   593.0s]   dpo step 1/76 loss 0.6931 margin 0.000 pref acc 31%
+[   598.3s]   dpo step 10/76 loss 0.6856 margin 0.017 pref acc 56%
+[   603.9s]   dpo step 20/76 loss 0.6870 margin 0.025 pref acc 59%
+[   609.3s]   dpo step 30/76 loss 0.6574 margin 0.096 pref acc 72%
+[   614.6s]   dpo step 40/76 loss 0.4014 margin 0.901 pref acc 88%
+[   620.0s]   dpo step 50/76 loss 0.2689 margin 1.557 pref acc 94%
+[   625.3s]   dpo step 60/76 loss 0.2725 margin 2.131 pref acc 91%
+[   630.6s]   dpo step 70/76 loss 0.1903 margin 2.778 pref acc 100%
+[   705.7s]   eval on 500: strict acc 23.2%, lenient 23.4%, format 97.0%, mean len 136.9 tokens
+[   709.5s] === part10 finished in 11.8 min (0.20 GPU-hours; multiply by your pod's $/hr for cost) ===

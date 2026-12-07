@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 9 · ~7 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part09/`](../../results/model-dev/part09/).
 
 ---
 
@@ -39,7 +39,7 @@ Our reward is **strict**: 1.0 if the `####` answer matches, otherwise 0.0. That 
 ### What you need
 
 - Part 8 done (`/workspace/models/qwen-sft` exists)
-- About {{CHECK: real Part 9 duration}} on the H100
+- About 5 minutes on the H100 (ours: 5.3 min)
 
 ### Step 1: Run the scorer, the harness and the sampling test
 
@@ -68,29 +68,33 @@ python -c "import sys; sys.path.insert(0,'.'); from kilegpt.reward import run_pa
 
 ## Expected results
 
-Parser tests: {{RESULT: part09.parser_tests_passed}} / {{RESULT: part09.parser_tests_total}} passed.
+Parser tests: 10 / 10 passed.
 
 | Model (500 test problems) | Strict accuracy (our reward) | Lenient accuracy | Format rate | Mean length (tokens) |
 |---|---|---|---|---|
-| Qwen2.5-0.5B base | {{RESULT: part09.eval.base.accuracy}} | {{RESULT: part09.eval.base.accuracy_lenient}} | {{RESULT: part09.eval.base.format_rate}} | {{RESULT: part09.eval.base.mean_completion_tokens}} |
-| + SFT (Part 8) | {{RESULT: part09.eval.sft.accuracy}} | {{RESULT: part09.eval.sft.accuracy_lenient}} | {{RESULT: part09.eval.sft.format_rate}} | {{RESULT: part09.eval.sft.mean_completion_tokens}} |
-| Qwen2.5-0.5B-Instruct (reference) | {{RESULT: part09.eval.instruct.accuracy}} | {{RESULT: part09.eval.instruct.accuracy_lenient}} | {{RESULT: part09.eval.instruct.format_rate}} | {{RESULT: part09.eval.instruct.mean_completion_tokens}} |
+| Qwen2.5-0.5B base | 1.0% | 23.6% | 4.0% | 411.4 |
+| + SFT (Part 8) | 33.6% | 33.6% | 99.0% | 93.7 |
+| Qwen2.5-0.5B-Instruct (reference) | 0.0% | 45.6% | 0.0% | 305.6 |
 
-{{CHECK: expected: Instruct scores low on strict (it prefers \boxed{} to ####) but much higher on lenient, so the scorer, not ability, explains most of the gap. Base gains a lot from lenient parsing. SFT's strict and lenient scores are close. Rewrite to match, because this is the main lesson of the article.}}
+This table is the main lesson of the article. **The scorer, not the model, explains most of these numbers:**
 
-**Sampling the SFT model** ({{RESULT: part09.sampling.k}} tries on each of {{RESULT: part09.sampling.problems}} problems, temperature 1.0):
+- **Qwen2.5-0.5B-Instruct scores 0.0% on our strict reward, but 45.6% on the lenient parser**, the best maths in the table. It ignored our `####` instruction every time and wrote its answer as `\boxed{38}`, the habit it was trained into. A strict reward would call this model useless; a lenient one calls it the best.
+- **The base model jumps from 1.0% to 23.6%** under the lenient parser. It often reaches the right number, but almost never in the requested format.
+- **For the SFT model, strict and lenient agree exactly (33.6%)**, because SFT taught it our format.
+
+**Sampling the SFT model** (8 tries on each of 200 problems, temperature 1.0):
 
 | | Share |
 |---|---|
-| Accuracy of a single sample | {{RESULT: part09.sampling.pass_at_1_sampled}} |
-| pass@{{RESULT: part09.sampling.k}} (at least one right) | {{RESULT: part09.sampling.pass_at_k}} |
-| Always wrong | {{RESULT: part09.sampling.frac_all_wrong}} |
-| Always right | {{RESULT: part09.sampling.frac_all_right}} |
-| **Mixed: useful for RL** | **{{RESULT: part09.sampling.frac_mixed}}** |
+| Accuracy of a single sample | 34.6% |
+| pass@8 (at least one right) | 76.5% |
+| Always wrong | 23.5% |
+| Always right | 4.0% |
+| **Mixed: useful for RL** | **72.5%** |
 
-**What it means.** {{CHECK: expected that pass@8 is well above single-sample accuracy, meaning the model often *can* solve a problem and just doesn't do it reliably. That gap is what DPO and GRPO try to close. Quote the measured mixed share.}}
+**What it means.** Given 8 tries, the SFT model solves 76.5% of problems at least once, more than twice its single-try accuracy of 34.6%. On **72.5% of problems it is sometimes right and sometimes wrong**, and those mixed problems are where RL can learn. Only 4% of problems are always right, and 23.5% always wrong. The model often *can* solve a problem; it just doesn't do so reliably. Closing that gap is the job of DPO and GRPO.
 
-**Time and cost:** {{RESULT: part09.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 5.3 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

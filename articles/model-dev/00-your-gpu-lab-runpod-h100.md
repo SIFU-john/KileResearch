@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 0 · ~7 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part00/`](../../results/model-dev/part00/).
 
 ---
 
@@ -95,19 +95,19 @@ When you finish for the day, **terminate** the pod from the RunPod console. The 
 
 ## Expected results
 
-Our pod: **{{RESULT: part00.gpu_name}}**, torch {{RESULT: part00.env.torch}}, CUDA {{RESULT: part00.env.cuda}}.
+Our pod: **NVIDIA H100 80GB HBM3**, torch 2.8.0+cu128, CUDA 12.8.
 
 | Format | Measured TFLOPS (8192³ matmul) |
 |---|---|
-| fp32 | {{RESULT: part00.matmul_tflops_fp32}} |
-| TF32 | {{RESULT: part00.matmul_tflops_tf32}} |
-| bf16 | {{RESULT: part00.matmul_tflops_bf16}} |
+| fp32 | 52 |
+| TF32 | 378 |
+| bf16 | 759.6 |
 
-NVIDIA's datasheet lists {{RESULT: part00.bf16_peak_tflops_datasheet}} dense bf16 TFLOPS for this GPU. We measured {{RESULT: part00.bf16_pct_of_peak}}% of that on one large matmul. Persistence check: marker found = {{RESULT: part00.persist_marker_found}}.
+NVIDIA's datasheet lists 989 dense bf16 TFLOPS for this GPU. We measured 76.8% of that on one large matmul. {{CHECK: the persistence check (Step 5, `--verify-persist`) has not been run on our pod yet; add its result here.}}
 
-**What it means.** {{CHECK: expected that bf16 is roughly an order of magnitude faster than plain fp32 and reaches well under 100% of the datasheet peak. Rewrite if the run says otherwise.}} The gap between formats is why Part 5 trains in bf16. The gap between measured and datasheet numbers is why we'll report **MFU** (model FLOPs utilization, the share of peak speed a real training run achieves) instead of trusting the brochure.
+**What it means.** bf16 ran about **15× faster than plain fp32** (759.6 against 52.0 TFLOPS), and TF32, which is the same fp32 code with one switch flipped, was already about 7× faster. Even a perfectly shaped matmul reached 76.8% of the datasheet peak, not 100%. The gap between formats is why Part 5 trains in bf16. The gap between measured and datasheet numbers is why we'll report **MFU** (model FLOPs utilization, the share of peak speed a real training run achieves) instead of trusting the brochure.
 
-**Time and cost:** {{RESULT: part00.wall_clock_seconds}} s of script time. {{CHECK: add the total pod time for this part and its cost at our pod's hourly rate.}}
+**Time and cost:** the script itself took 3 s on the H100. {{CHECK: add the total pod time for this part and its cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

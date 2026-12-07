@@ -1,0 +1,183 @@
+{
+  "part": "part09",
+  "smoke": false,
+  "config": {
+    "smoke": false,
+    "seed": 1337,
+    "k": 8,
+    "k_problems": 200
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "hostname_is_runpod": true,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_count": 1,
+    "gpu_memory_gb": 85.0,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "datasets": "3.6.0",
+    "numpy": "2.2.6",
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"
+  },
+  "parser_tests": [
+    {
+      "text": "Step 1... so 18.\n#### 18",
+      "strict": "18",
+      "lenient": "18",
+      "pass": true
+    },
+    {
+      "text": "#### 1,250",
+      "strict": "1250",
+      "lenient": "1250",
+      "pass": true
+    },
+    {
+      "text": "The answer is $42.",
+      "strict": null,
+      "lenient": "42",
+      "pass": true
+    },
+    {
+      "text": "#### 7.0",
+      "strict": "7",
+      "lenient": "7",
+      "pass": true
+    },
+    {
+      "text": "I think 3 + 4 = 7 so 7 apples",
+      "strict": null,
+      "lenient": "7",
+      "pass": true
+    },
+    {
+      "text": "So the total is \\boxed{540} meters.",
+      "strict": null,
+      "lenient": "540",
+      "pass": true
+    },
+    {
+      "text": "#### 5 ... wait, #### 6",
+      "strict": "6",
+      "lenient": "6",
+      "pass": true
+    },
+    {
+      "text": "no idea",
+      "strict": null,
+      "lenient": null,
+      "pass": true
+    },
+    {
+      "text": "#### 2.50",
+      "strict": "2.5",
+      "lenient": "2.5",
+      "pass": true
+    },
+    {
+      "text": "the total is 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "strict": null,
+      "lenient": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "pass": true
+    }
+  ],
+  "parser_tests_passed": 10,
+  "parser_tests_total": 10,
+  "eval": {
+    "base": {
+      "n": 500,
+      "accuracy": 0.01,
+      "accuracy_lenient": 0.236,
+      "format_rate": 0.04,
+      "mean_completion_tokens": 411.4,
+      "examples": [
+        {
+          "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+          "gold": "18",
+          "completion": "Janet makes $2 per egg, so she makes $2 x 16 = $32 every day. She eats 3 eggs a day, so she makes $3 x 16 = $48 every day. She also bakes muffins for her friends, so she makes $48 x 7 = $336 every day. She sells the eggs at the farmers' market, so she makes $336 x 2 = $672 every day.####\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n cougar\n",
+          "strict_correct": false
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?",
+          "gold": "70000",
+          "completion": "Josh bought a house for $80,000 and put in $50,000 in repairs. This increased the value of the house by 150%. To find out how much profit he made, we need to calculate the new value of the house after the repairs and then subtract the original cost of the house.\n\nStep 1: Calculate the new value of the house after the repairs.\nThe original cost of the house was $80,000, and the repairs increased the value by 150%. To find the new value, we multiply the original cost by 1.15 (150% as a decimal).\nNew value = Original cost * 1.15\nNew value = $80,000 * 1.15\nNew value = $92,000\n\nStep 2: Calculate the profit.\nTo find the profit, we subtract the original cost of the house from the new value of the house.\nProfit = New value - Original cost\nProfit = $92,000 - $80,000\nProfit = $12,000\n\nJosh made a profit of $12,000 on the house.\n####\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\nRectTransform\n",
+          "strict_correct": false
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "completion": "James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints a week.\nHe runs 60 meters each sprint, so he runs 9 * 60 = 540 meters a week.\n####\n540",
+          "strict_correct": true
+        }
+      ]
+    },
+    "sft": {
+      "n": 500,
+      "accuracy": 0.336,
+      "accuracy_lenient": 0.336,
+      "format_rate": 0.99,
+      "mean_completion_tokens": 93.7,
+      "examples": [
+        {
+          "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+          "gold": "18",
+          "completion": "She eats 3 eggs a day and she has 16 eggs so she eats 3*16 = 48 eggs a day\nShe bakes 4 muffins a day and she has 16 eggs so she bakes 4*16 = 64 muffins a day\nShe sells 64 muffins a day and they sell for $2 a muffin so she makes 64*2 = $128 a day\nShe eats 48 eggs a day and they sell for $2 a egg so she makes 48*2 = $96 a day\nShe makes $96 a day from selling eggs and she makes $128 a day from baking muffins so she makes 96+128 = $224 a day\n#### 224",
+          "strict_correct": false
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?",
+          "gold": "70000",
+          "completion": "The house was worth $80,000+50,000=$130,000\nThe house increased in value by 150/100=$1.5 times its original value\nSo the house increased in value by $1.5*80,000=$120,000\nSo he made a profit of $120,000-$130,000=$-10,000\n#### 10,000",
+          "strict_correct": false
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "completion": "He runs 60*3=180 meters per day\nSo he runs 180*3=540 meters a week\n#### 540",
+          "strict_correct": true
+        }
+      ]
+    },
+    "instruct": {
+      "n": 500,
+      "accuracy": 0.0,
+      "accuracy_lenient": 0.456,
+      "format_rate": 0.0,
+      "mean_completion_tokens": 305.6,
+      "examples": [
+        {
+          "question": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+          "gold": "18",
+          "completion": "To determine how much Janet makes at the farmers' market every day, we need to follow these steps:\n\n1. Calculate the total number of eggs laid by the ducks in a day.\n2. Subtract the number of eggs Janet eats for breakfast and the number of muffins she bakes.\n3. Determine how many eggs are sold at the farmers' market.\n4. Calculate the total revenue from selling the eggs.\n\nLet's start with the first step:\n\n1. Janet's ducks lay 16 eggs per day.\n2. She eats 3 eggs for breakfast every morning.\n3. She bakes 4 muffins for her friends every day.\n4. She sells the remaining eggs at the farmers' market.\n\nFirst, we calculate the total number of eggs laid by the ducks in a day:\n\\[ 16 \\text{ eggs} \\]\n\nNext, we subtract the number of eggs she eats for breakfast and the number of muffins she bakes:\n\\[ 16 \\text{ eggs} - 3 \\text{ eggs} - 4 \\text{ muffins} = 19 \\text{ eggs} \\]\n\nNow, we determine how many eggs are sold at the farmers' market:\n\\[ 19 \\text{ eggs} \\times \\$2 \\text{ per egg} = \\$38 \\]\n\nTherefore, the total amount of money Janet makes at the farmers' market every day is:\n\\[ \\boxed{38} \\]",
+          "strict_correct": false
+        },
+        {
+          "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?",
+          "gold": "70000",
+          "completion": "To determine the profit Josh made, we need to follow these steps:\n\n1. **Calculate the total cost of the house:**\n   Josh bought the house for $80,000.\n\n2. **Calculate the total value of the house after repairs:**\n   The repairs increased the value of the house by 150%. This means the value of the house after repairs is 150% of the original value.\n   \\[\n   \\text{Value after repairs} = 150\\% \\times 80,000 = 1.5 \\times 80,000 = 120,000\n   \\]\n\n3. **Calculate the total cost of the house including repairs:**\n   The total cost of the house is the sum of the original cost and the repairs.\n   \\[\n   \\text{Total cost} = 80,000 + 50,000 = 130,000\n   \\]\n\n4. **Calculate the profit:**\n   The profit is the difference between the total value of the house after repairs and the total cost of the house.\n   \\[\n   \\text{Profit} = \\text{Value after repairs} - \\text{Total cost} = 120,000 - 130,000 = -10,000\n   \\]\n\nTherefore, the profit Josh made is \\(\\boxed{-10000}\\).",
+          "strict_correct": false
+        },
+        {
+          "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?",
+          "gold": "540",
+          "completion": "To determine how many total meters James runs in a week, we need to follow these steps:\n\n1. Calculate the distance James runs in one sprint.\n2. Multiply the distance of one sprint by the number of sprints he runs in a week.\n\nFirst, we know that James runs 60 meters in each sprint. He runs 3 sprints each time. Therefore, the distance he runs in one week is:\n\\[ 60 \\text{ meters/sprint} \\times 3 \\text{ sprints/week} = 180 \\text{ meters/week} \\]\n\nSo, the total distance James runs in a week is \\(\\boxed{180}\\) meters.",
+          "strict_correct": false
+        }
+      ]
+    }
+  },
+  "wall_clock_seconds": 315.4,
+  "sampling": {
+    "problems": 200,
+    "k": 8,
+    "pass_at_1_sampled": 0.3463,
+    "pass_at_k": 0.765,
+    "frac_all_wrong": 0.235,
+    "frac_all_right": 0.04,
+    "frac_mixed": 0.725
+  }
+}

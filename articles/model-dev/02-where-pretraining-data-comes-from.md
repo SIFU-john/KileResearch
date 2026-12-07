@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 2 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part02/`](../../results/model-dev/part02/).
 
 ---
 
@@ -45,7 +45,7 @@ FineWeb-Edu is already heavily filtered, so expect few rejections. The point is 
 ### What you need
 
 - The pod from Part 0, with the timing run from [`RUNBOOK.md`](../../labs/model-dev/RUNBOOK.md) done. It sets `PRETRAIN_TOKENS`, how many tokens Part 6 will train on.
-- About {{CHECK: fill in the real Part 2 duration}} of mostly network time, and about 10 GB free on `/workspace`
+- About 10 minutes (ours took 10.2) of mostly network time, and about 10 GB free on `/workspace`
 
 ### Step 1: Build the corpus
 
@@ -56,7 +56,7 @@ bash part02/run.sh
 
 The script collects about 15% more text than the token budget needs, because not every token is used for training.
 
-✅ **You should see** progress lines such as `seen 100,000 docs, kept 99,8xx, 0.48 GB text` every 100k documents.
+✅ **You should see** progress lines such as `seen 100,000 docs, kept 99,863, 0.47 GB text` (our first line) every 100k documents.
 
 ### Step 2: Check the output files
 
@@ -74,25 +74,25 @@ Open `results/model-dev/part02/metrics.json` and the chart `removed_by_rule.png`
 
 ## Expected results
 
-Our run on {{RESULT: part02.env.gpu_name}} (the GPU sits idle here; this part is CPU and network work):
+Our run on NVIDIA H100 80GB HBM3 (the GPU sits idle here; this part is CPU and network work):
 
 | | Value |
 |---|---|
-| Documents seen | {{RESULT: part02.docs_seen}} |
-| Documents kept | {{RESULT: part02.docs_kept}} ({{RESULT: part02.kept_fraction}} of seen) |
-| Removed, by rule | {{RESULT: part02.removed_by_rule}} |
-| Text kept | {{RESULT: part02.chars_kept}} characters |
-| Median document | {{RESULT: part02.doc_chars_median}} characters (10th–90th percentile: {{RESULT: part02.doc_chars_p10}}–{{RESULT: part02.doc_chars_p90}}) |
-| Validation documents | {{RESULT: part02.val_docs}} |
-| Estimated GPT-2 tokens | {{RESULT: part02.est_gpt2_tokens_total}} (at {{RESULT: part02.gpt2_chars_per_token}} characters per token) |
+| Documents seen | 1,205,393 |
+| Documents kept | 1,198,615 (99.4% of seen) |
+| Removed, by rule | too long 1,052, low alpha ratio 305, duplicate 5,390, odd word length 17, repeated lines 11, too short 3 |
+| Text kept | 5,520,002,035 characters |
+| Median document | 2,933 characters (10th–90th percentile: 970–8,903) |
+| Validation documents | 6,015 |
+| Estimated GPT-2 tokens | 1,203,685,143 (at 4.586 characters per token) |
 
-{{FIGURE: part02/removed_by_rule.png}}
+![Bar chart of how many documents each quality filter removed](../../results/model-dev/part02/removed_by_rule.png)
 
-Top domains: {{RESULT: part02.top_domains}}
+Top domains: en.wikipedia.org (7,980), reference.com (3,201), britannica.com (2,494), enotes.com (2,451), teacherspayteachers.com (2,326), slideplayer.com (1,824), phys.org (1,698), redorbit.com (1,506), eurekalert.org (1,505), sciencedaily.com (1,439)
 
-**What it means.** {{CHECK: we expect a high kept fraction (FineWeb-Edu is pre-filtered), with duplicates and short pages the most common removals. Rewrite if a different rule dominates.}} An interesting example to look at is `example_kept_doc` in `metrics.json`, a real page the model will learn from.
+**What it means.** As expected, FineWeb-Edu is already clean: our filters kept 99.4% of the documents we streamed. The biggest removal wasn't junk at all, it was **duplicates**, 5,390 of them, roughly one in every 220 pages. Next came 1,052 documents over 100,000 characters, mostly long reference dumps, and 305 pages that were mostly numbers or symbols. Only 3 pages were too short, because FineWeb's own pipeline had already removed short pages. The top domains, Wikipedia, reference.com and Britannica, show the "educational" classifier at work. An interesting example to look at is `example_kept_doc` in `metrics.json`, a real page the model will learn from.
 
-**Time and cost:** {{RESULT: part02.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate. Note that this step could run on a cheaper CPU pod.}}
+**Time and cost:** 10.2 min of run time on the H100. {{CHECK: cost at our pod's hourly rate. Note that this step could run on a cheaper CPU pod.}}
 
 ## Troubleshooting
 

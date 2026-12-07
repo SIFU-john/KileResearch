@@ -2,7 +2,7 @@
 
 *Kile Research · Build a Model: From Pretraining to RL · Part 5 · ~8 min read*
 
-> **Draft.** The code has passed a CPU smoke test but has not run on an H100 yet. Each `{{RESULT: …}}` will be filled from our H100 run's `metrics.json`. Each `{{CHECK: …}}` is an expectation we will verify against that run.
+> **Test rig:** every number below comes from our run on 1× NVIDIA H100 80GB HBM3 (SXM) on RunPod, torch 2.8.0 + CUDA 12.8, transformers 4.57.6, on 7 December 2026. Raw logs and metrics: [`results/model-dev/part05/`](../../results/model-dev/part05/).
 
 ---
 
@@ -61,24 +61,32 @@ Open [`kilegpt/train.py`](../../labs/model-dev/kilegpt/train.py) and find `Speed
 
 ## Expected results
 
-KileGPT-124M, micro-batch {{RESULT: part05.micro_batch}} × {{RESULT: part05.seq_len}} tokens, on {{RESULT: part05.env.gpu_name}} (torch {{RESULT: part05.env.torch}}):
+KileGPT-124M, micro-batch 16 × 1,024 tokens, on NVIDIA H100 80GB HBM3 (torch 2.8.0+cu128):
 
 | Setting (cumulative) | tok/s | Speed-up | MFU | Peak memory (GB) |
 |---|---|---|---|---|
-| 1. fp32 baseline | {{RESULT: part05.results.1_fp32_baseline.tok_per_sec}} | 1.0× | {{RESULT: part05.results.1_fp32_baseline.mfu}} | {{RESULT: part05.results.1_fp32_baseline.peak_mem_gb}} |
-| 2. + TF32 | {{RESULT: part05.results.2_tf32.tok_per_sec}} | {{RESULT: part05.results.2_tf32.speedup_vs_baseline}}× | {{RESULT: part05.results.2_tf32.mfu}} | {{RESULT: part05.results.2_tf32.peak_mem_gb}} |
-| 3. + bf16 | {{RESULT: part05.results.3_bf16_autocast.tok_per_sec}} | {{RESULT: part05.results.3_bf16_autocast.speedup_vs_baseline}}× | {{RESULT: part05.results.3_bf16_autocast.mfu}} | {{RESULT: part05.results.3_bf16_autocast.peak_mem_gb}} |
-| 4. + flash attention | {{RESULT: part05.results.4_flash_attention.tok_per_sec}} | {{RESULT: part05.results.4_flash_attention.speedup_vs_baseline}}× | {{RESULT: part05.results.4_flash_attention.mfu}} | {{RESULT: part05.results.4_flash_attention.peak_mem_gb}} |
-| 5. + torch.compile | {{RESULT: part05.results.5_torch_compile.tok_per_sec}} | {{RESULT: part05.results.5_torch_compile.speedup_vs_baseline}}× | {{RESULT: part05.results.5_torch_compile.mfu}} | {{RESULT: part05.results.5_torch_compile.peak_mem_gb}} |
-| 6. + fused AdamW | {{RESULT: part05.results.6_fused_adamw.tok_per_sec}} | {{RESULT: part05.results.6_fused_adamw.speedup_vs_baseline}}× | {{RESULT: part05.results.6_fused_adamw.mfu}} | {{RESULT: part05.results.6_fused_adamw.peak_mem_gb}} |
+| 1. fp32 baseline | 45,973 | 1.0× | 3.6% | 29.4 |
+| 2. + TF32 | 104,620 | 2.28× | 8.2% | 29.4 |
+| 3. + bf16 | 121,373 | 2.64× | 9.5% | 29.2 |
+| 4. + flash attention | 340,120 | 7.4× | 26.6% | 14.7 |
+| 5. + torch.compile | 461,412 | 10.04× | 36.1% | 10.4 |
+| 6. + fused AdamW | 499,836 | 10.87× | 39.1% | 10.4 |
 
-{{FIGURE: part05/speedups.png}}
+![Bar chart of KileGPT-124M training throughput as each speed-up is added](../../results/model-dev/part05/speedups.png)
 
-All together: **{{RESULT: part05.total_speedup}}× faster**, from {{RESULT: part05.baseline_tok_per_sec}} to {{RESULT: part05.final_tok_per_sec}} tokens per second, at an MFU of {{RESULT: part05.final_mfu}}.
+All together: **10.87× faster**, from 45,973 to 499,836 tokens per second, at an MFU of 39.1%.
 
-**What it means.** {{CHECK: we expect TF32 and bf16 to give the biggest jumps, flash attention to cut peak memory sharply (the T×T matrix disappears), compile to add a moderate gain, and fused AdamW a small one. Rewrite the ranking to match the measured numbers.}}
+**What it means.** The ranking isn't what we expected:
 
-**Time and cost:** {{RESULT: part05.wall_clock_seconds}} s. {{CHECK: cost at our pod's hourly rate.}}
+- **Flash attention was the single biggest win**: 2.8× on its own (121k → 340k tok/s), and it halved peak memory from 29.2 to 14.7 GB. The textbook attention stores a 1,024 × 1,024 score matrix for every head in every layer, and writing it to memory and reading it back dominated the step time.
+- **TF32 gave 2.3× for one line of code.**
+- **bf16 autocast added only 16% on top of TF32.** The matmuls were already on tensor cores, and the step was still dominated by that memory-bound attention. Once flash attention removed it, bf16's benefit showed up in the later rows.
+- **`torch.compile` added 36%** and cut memory again, to 10.4 GB, by fusing small operations.
+- **Fused AdamW added the last 8%.**
+
+The end result is 10.9× faster at an MFU of 39.1%, comfortably inside the 30–50% range well-tuned training runs report. Lesson: measure. Our "obvious" ranking was wrong.
+
+**Time and cost:** 48 s of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 
 How to run every experiment in the series on **1× H100 80GB on RunPod** and send the results back so the articles can be filled in.
 
-> **Status:** every part passes a CPU `--smoke` test (`smoke_all.sh`). **Nothing here has run on an H100 yet.** The times below are our estimates, not measurements. The timing run replaces the two biggest guesses with measured budgets.
+> **Status:** every part has run end to end on 1× H100 80GB HBM3 (SXM), torch 2.8.0 + CUDA 12.8 (7 December 2026); results are in [`results/model-dev/`](../../results/model-dev/). The times in the table are our original estimates. Measured times are in each part's `metrics.json` (`wall_clock_seconds`) and in the articles.
 
 ## 0. One-time setup
 

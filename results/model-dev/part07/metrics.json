@@ -1,0 +1,62 @@
+{
+  "part": "part07",
+  "smoke": false,
+  "config": {
+    "smoke": false,
+    "seed": 1337,
+    "hellaswag_n": 0,
+    "iso_tokens_124m": 200000000,
+    "skip_scaling": true
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "hostname_is_runpod": true,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_count": 1,
+    "gpu_memory_gb": 85.0,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "datasets": "3.6.0",
+    "numpy": "2.2.6",
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"
+  },
+  "val_loss": 3.4178,
+  "val_ppl": 30.5,
+  "uniform_ppl": 32768,
+  "hellaswag_n": 10042,
+  "hellaswag_acc": 0.2671,
+  "hellaswag_random": 0.25,
+  "wall_clock_seconds": 140.0,
+  "iso_compute_flops": 1.548158976e+17,
+  "chinchilla_optimal_params": 35918414,
+  "iso_results": [
+    {
+      "preset": "kile-20m",
+      "n_params": 23602944,
+      "tokens": 923888354,
+      "tokens_per_param": 39.1,
+      "final_val_loss": 3.7761
+    },
+    {
+      "preset": "kile-50m",
+      "n_params": 42484736,
+      "tokens": 512475340,
+      "tokens_per_param": 12.1,
+      "final_val_loss": 3.9165
+    },
+    {
+      "preset": "kile-124m",
+      "n_params": 110925312,
+      "tokens": 200000000,
+      "tokens_per_param": 1.8,
+      "final_val_loss": 4.8155
+    }
+  ],
+  "iso_best_preset": "kile-20m",
+  "iso_wall_clock_seconds": 1613.0,
+  "iso_recovered_from_run_log": "metrics.json was overwritten by a later --skip-scaling run; iso_results come from that run's run.log lines (params/tokens recomputed with the same code)"
+}

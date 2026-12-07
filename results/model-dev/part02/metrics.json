@@ -1,0 +1,90 @@
+{
+  "part": "part02",
+  "smoke": false,
+  "config": {
+    "smoke": false,
+    "seed": 1337,
+    "tokens": 1000000000,
+    "margin": 1.15
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "hostname_is_runpod": true,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_count": 1,
+    "gpu_memory_gb": 85.0,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "datasets": "3.6.0",
+    "numpy": "2.2.6",
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"
+  },
+  "docs_seen": 1205393,
+  "docs_kept": 1198615,
+  "kept_fraction": 0.9944,
+  "removed_by_rule": {
+    "too_long": 1052,
+    "low_alpha_ratio": 305,
+    "duplicate": 5390,
+    "odd_word_length": 17,
+    "repeated_lines": 11,
+    "too_short": 3
+  },
+  "chars_kept": 5520002035,
+  "val_docs": 6015,
+  "val_chars": 27795298,
+  "train_shards": 24,
+  "doc_chars_p10": 970,
+  "doc_chars_median": 2933,
+  "doc_chars_p90": 8903,
+  "top_domains": [
+    [
+      "en.wikipedia.org",
+      7980
+    ],
+    [
+      "reference.com",
+      3201
+    ],
+    [
+      "britannica.com",
+      2494
+    ],
+    [
+      "enotes.com",
+      2451
+    ],
+    [
+      "teacherspayteachers.com",
+      2326
+    ],
+    [
+      "slideplayer.com",
+      1824
+    ],
+    [
+      "phys.org",
+      1698
+    ],
+    [
+      "redorbit.com",
+      1506
+    ],
+    [
+      "eurekalert.org",
+      1505
+    ],
+    [
+      "sciencedaily.com",
+      1439
+    ]
+  ],
+  "gpt2_chars_per_token": 4.586,
+  "est_gpt2_tokens_total": 1203685143,
+  "example_kept_doc": "The Independent Jane\nFor all the love, romance and scandal in Jane Austen\u2019s books, what they are really about is freedom and independence. Independence of thought and the freedom to choose.\nElizabeth\u2019s refusal of Mr. Collins offer of marriage showed an independence seldom seen in heroines of the day. Her refusal of Mr. Darcy while triggered by anger showed a level of independence that left him sho",
+  "wall_clock_seconds": 610.0
+}

@@ -1,0 +1,17 @@
+[     0.0s] === part04 started 2026-12-07 16:27:54 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part04
+[     1.5s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[     2.9s] kile-124m: 110.93M params (token emb 25.2M, per block 7.08M = attn 2.36M + mlp 4.72M)
+[     3.2s] logits (16, 1024, 32768); initial loss 10.5548 vs ln(V) = 10.3972
+[     4.1s]   overfit step 0: loss 10.5548
+[     4.5s]   overfit step 10: loss 7.5998
+[     5.0s]   overfit step 20: loss 7.0611
+[     5.5s]   overfit step 30: loss 6.9736
+[     5.9s]   overfit step 40: loss 6.7418
+[     6.4s]   overfit step 50: loss 6.3077
+[     6.8s]   overfit step 60: loss 5.8435
+[     7.3s]   overfit step 70: loss 5.8452
+[     7.7s]   overfit step 80: loss 4.9234
+[     8.2s]   overfit step 90: loss 4.3514
+[     8.7s] === part04 finished in 0.1 min (0.00 GPU-hours; multiply by your pod's $/hr for cost) ===

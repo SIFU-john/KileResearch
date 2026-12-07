@@ -1,0 +1,29 @@
+{
+  "part": "part00",
+  "smoke": false,
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "hostname_is_runpod": true,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_count": 1,
+    "gpu_memory_gb": 85.0,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "datasets": "3.6.0",
+    "numpy": "2.2.6",
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"
+  },
+  "matmul_size": 8192,
+  "matmul_tflops_fp32": 52.0,
+  "matmul_tflops_tf32": 378.0,
+  "matmul_tflops_bf16": 759.6,
+  "bf16_peak_tflops_datasheet": 989.0,
+  "bf16_pct_of_peak": 76.8,
+  "gpu_name": "NVIDIA H100 80GB HBM3",
+  "persist_marker_written": "/workspace/kile_persist_check.txt",
+  "wall_clock_seconds": 3.2
+}

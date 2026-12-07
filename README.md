@@ -79,7 +79,7 @@ Titles for Weeks 2–5 are working titles and may change before publishing.
 
 A hands-on series that builds a language model from raw web text to reinforcement learning, one concept per part, on a single rented H100. In Parts 1–7 you pretrain your own ~124M-class GPT (**KileGPT**). In Parts 8–12 the same post-training recipes run on Qwen2.5-0.5B base, with KileGPT alongside for comparison.
 
-**Status:** all 13 drafts and labs are written and pass a CPU smoke test. H100 runs are pending, and the drafts' numbers are placeholders until then. See the [runbook](labs/model-dev/RUNBOOK.md).
+**Status:** all 13 parts have run on 1× H100 80GB (SXM), and every number in the articles comes from [`results/model-dev/`](results/model-dev/). Still to do before publishing: the RunPod cost lines and the Part 0 persistence check. See the [runbook](labs/model-dev/RUNBOOK.md).
 
 | # | Article | One concept | Lab |
 |---|---|---|---|
