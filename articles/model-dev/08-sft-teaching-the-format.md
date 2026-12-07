@@ -111,6 +111,8 @@ Our interpretation, which drives the rest of the series: **SFT teaches format, n
 
 **Time and cost:** 21.9 min of run time on the H100, about $1.61 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
+**Try the SFT'd KileGPT yourself:** it's on the Hugging Face Hub as [`sifujohn/kilegpt-124m-sft`](https://huggingface.co/sifujohn/kilegpt-124m-sft), with its chat template included, so `tok.apply_chat_template(...)` produces the `<|user|>…<|end|><|assistant|>` format above.
+
 ## Troubleshooting
 
 - **Out of memory**: the vocabulary has 151,936 tokens, so the logits for a long batch are large. Lower the micro-batch in `part08/sft.py` from 8 to 4.

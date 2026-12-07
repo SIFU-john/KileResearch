@@ -97,6 +97,8 @@ A hands-on series that builds a language model from raw web text to reinforcemen
 | 11 | [From Policy Gradients to GRPO](articles/model-dev/11-policy-gradients-to-grpo.md) | Advantages, group baselines, KL | [`part11`](labs/model-dev/part11/) |
 | 12 | [When RL Goes Wrong](articles/model-dev/12-when-rl-goes-wrong.md) | Reward hacking, the full scoreboard | [`part12`](labs/model-dev/part12/) |
 
+Our trained KileGPT is on the Hugging Face Hub: [`sifujohn/kilegpt-124m`](https://huggingface.co/sifujohn/kilegpt-124m) (pretrained) and [`sifujohn/kilegpt-124m-sft`](https://huggingface.co/sifujohn/kilegpt-124m-sft) (after SFT).
+
 Reference hardware: 1× H100 80GB on RunPod. Labs use PyTorch and the pinned packages in [`labs/model-dev/requirements.txt`](labs/model-dev/requirements.txt).
 
 ---

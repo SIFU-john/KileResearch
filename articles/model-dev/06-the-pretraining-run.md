@@ -99,6 +99,18 @@ Final **validation loss 3.436** (perplexity 31.07). Throughput 509,693 tok/s at 
 
 **Time and cost:** 34.1 min of run time on the H100, about $2.50 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this). This is the most expensive part of the series.
 
+**Try our model without training it.** The KileGPT we trained here is on the Hugging Face Hub as [`sifujohn/kilegpt-124m`](https://huggingface.co/sifujohn/kilegpt-124m). It's stored as a standard GPT-2 model, so it loads with plain `transformers`:
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+tok = AutoTokenizer.from_pretrained("sifujohn/kilegpt-124m")
+model = AutoModelForCausalLM.from_pretrained("sifujohn/kilegpt-124m")
+inputs = tok("The water cycle is", return_tensors="pt")
+print(tok.decode(model.generate(**inputs, max_new_tokens=50, do_sample=True, temperature=0.8, top_k=50)[0]))
+```
+
+To publish your own checkpoint the same way, see [`export/to_hf.py`](../../labs/model-dev/export/to_hf.py).
+
 ## Troubleshooting
 
 - **Loss is `nan` or explodes**: lower the peak learning rate (`bash part06/run.sh --lr 6e-4`). Our gradient clipping at 1.0 usually prevents this.
