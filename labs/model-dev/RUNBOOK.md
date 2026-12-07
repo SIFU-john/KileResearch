@@ -107,3 +107,16 @@ PYTHON=python3 bash smoke_all.sh
 ```
 
 It runs every part with tiny models and data on the CPU, runs `tests/test_units.py`, then checks that every `{{RESULT: …}}` placeholder in the articles maps to a key in `metrics.json`. It proves the code runs end to end. It says nothing about speed, memory or results on an H100.
+
+## 7. Publish KileGPT to Hugging Face (optional)
+
+`export/to_hf.py` converts a KileGPT checkpoint to a standard `GPT2LMHeadModel`, which has the same architecture with zero biases. It checks that the logits match exactly, saves the model, tokenizer, chat template and a model card, and can push to the Hub. Run it on the pod after Parts 6 and 8:
+
+```bash
+cd /workspace/KileResearch/labs/model-dev
+huggingface-cli login                      # or: export HF_TOKEN=hf_...   (a token with write access)
+python export/to_hf.py --out /workspace/hf-export/kilegpt-124m     --push <you>/kilegpt-124m
+python export/to_hf.py --out /workspace/hf-export/kilegpt-124m-sft --push <you>/kilegpt-124m-sft --sft
+```
+
+Repos are created **private**. Add `--public` to publish them openly. Without `--push` the files are only saved locally.
