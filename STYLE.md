@@ -1,18 +1,19 @@
 # Kile Research House Style
 
-This guide applies to every article in the **Beginner's Guide to Inference** series. Start new articles from [`templates/article.md`](templates/article.md) and record experiments with [`templates/results-log.md`](templates/results-log.md).
+This guide applies to every Kile Research series: **Beginner's Guide to Inference** and **Build a Model: From Pretraining to RL**. Start new articles from [`templates/article.md`](templates/article.md) and record experiments with [`templates/results-log.md`](templates/results-log.md).
 
 ## 1. Byline and series name
 
 - Every article is credited to **Kile Research**. No individual author names appear in bylines, sign-offs or metadata.
-- The series name is **Beginner's Guide to Inference**. Use it exactly as written, apostrophe included.
+- Series names are **Beginner's Guide to Inference** and **Build a Model: From Pretraining to RL**. Use them exactly as written.
 - The byline is the first line under the title, in this exact format:
 
   ```markdown
   *Kile Research · Beginner's Guide to Inference, Week N · Part P · ~M min read*
+  *Kile Research · Build a Model: From Pretraining to RL · Part P · ~M min read*
   ```
 
-  `P` is the part number in the series (Week 1 also used "Part P of 4").
+  `P` is the part number in the series (Week 1 also used "Part P of 4"; Build a Model starts at Part 0).
 - Write in the first person plural: "we tested", "our test machine". Address the reader as "you".
 
 ## 2. Voice
@@ -43,6 +44,8 @@ Also include a **Troubleshooting** section with at least two common failures and
 ## 4. Code and commands
 
 - Scripts live in [`scripts/`](scripts/) and use the Python standard library unless there's a stated reason.
+- **GPU-lab exception (Build a Model):** labs live in [`labs/model-dev/`](labs/model-dev/) and use PyTorch and the pinned packages in `labs/model-dev/requirements.txt`. Every lab has a `--smoke` mode that runs on a CPU in minutes.
+- **Time and cost line (GPU labs):** every GPU lab states the GPU, the torch/CUDA versions, the wall-clock time and the approximate cost, e.g. "1× H100 80GB SXM · torch 2.x / CUDA 12.x · 42 min · about $X at our pod's hourly rate". Results come from `results/model-dev/partNN/metrics.json`.
 - Keep code short and commented only where the reader needs it. Long code goes in the repo, not inline.
 - Every command and every number in an article has actually been run on our test rig. Anything not run is labeled **untested**.
 - Never commit secrets, API keys, tokens, local absolute paths (e.g. `/Users/...`) or personal data. Check before every push.
@@ -71,7 +74,8 @@ Also include a **Troubleshooting** section with at least two common failures and
 - [ ] Troubleshooting section (≥2 common failures)
 - [ ] 3–5 key takeaways, a "What's next" link, and a community prompt
 - [ ] At least 2 authoritative references
-- [ ] Scripts committed to `scripts/`, stdlib-only unless justified
+- [ ] Scripts committed to `scripts/` (stdlib-only unless justified) or, for GPU labs, to `labs/model-dev/`
+- [ ] GPU labs: time and cost line stated; zero `{{RESULT}}`, `{{CHECK}}` and `{{FIGURE}}` markers left
 - [ ] Byline reads **Kile Research** (no individual author credits)
 - [ ] Medium-ready: tables as images or repo links, long code in gists or the repo, diagrams as images with alt text, tags and subtitle set
 - [ ] Series hub README updated

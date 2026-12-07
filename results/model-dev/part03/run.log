@@ -1,0 +1,21 @@
+[     0.0s] === part03 started 2026-12-07 16:17:09 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part03
+[     2.5s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[    30.1s] trained 32768-token BPE in 27.6s -> /workspace/tokenizer/kile32k.json
+[    32.4s] bytes/token: ours 4.598 vs GPT-2 4.616 (-0.4% fewer tokens)
+[    54.9s]   wrote train_000.bin (100.7M tokens)
+[    76.3s]   wrote train_001.bin (100.2M tokens)
+[    98.5s]   wrote train_002.bin (100.6M tokens)
+[   121.3s]   wrote train_003.bin (100.7M tokens)
+[   144.4s]   wrote train_004.bin (100.8M tokens)
+[   168.7s]   wrote train_005.bin (100.8M tokens)
+[   192.0s]   wrote train_006.bin (100.2M tokens)
+[   216.3s]   wrote train_007.bin (100.5M tokens)
+[   240.2s]   wrote train_008.bin (100.8M tokens)
+[   264.4s]   wrote train_009.bin (100.1M tokens)
+[   289.4s]   wrote train_010.bin (101.0M tokens)
+[   311.9s]   wrote train_011.bin (92.4M tokens)
+[   313.5s]   wrote val_000.bin (6.1M tokens)
+[   313.5s] train tokens: 1,198,827,959  val tokens: 6,061,684
+[   313.5s] === part03 finished in 5.2 min (0.09 GPU-hours; multiply by your pod's $/hr for cost) ===

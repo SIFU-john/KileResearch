@@ -1,0 +1,26 @@
+[     0.0s] === part02 started 2026-12-07 16:00:56 (smoke=False) ===
+[     0.0s] workspace: /workspace
+[     0.0s] results:   /workspace/KileResearch/results/model-dev/part02
+[     2.6s] env: {"python": "3.12.3", "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39", "hostname_is_runpod": true, "torch": "2.8.0+cu128", "cuda": "12.8", "cuda_available": true, "gpu_name": "NVIDIA H100 80GB HBM3", "gpu_count": 1, "gpu_memory_gb": 85.0, "transformers": "4.57.6", "tokenizers": "0.22.2", "datasets": "3.6.0", "numpy": "2.2.6", "nvidia_smi": "NVIDIA H100 80GB HBM3, 595.112.07, 81559 MiB, 700.00 W"}
+[     2.6s] target: ~1.00B tokens -> collecting 5.52 GB of text
+[    57.0s]   seen 100,000 docs, kept 99,863, 0.47 GB text
+[   107.3s]   seen 200,000 docs, kept 199,699, 0.92 GB text
+[   154.6s]   seen 300,000 docs, kept 299,535, 1.38 GB text
+[   205.2s]   seen 400,000 docs, kept 399,192, 1.84 GB text
+[   254.3s]   seen 500,000 docs, kept 498,805, 2.30 GB text
+[   303.9s]   seen 600,000 docs, kept 598,355, 2.76 GB text
+[   352.1s]   seen 700,000 docs, kept 697,769, 3.22 GB text
+[   403.3s]   seen 800,000 docs, kept 797,004, 3.68 GB text
+[   455.9s]   seen 900,000 docs, kept 896,181, 4.13 GB text
+[   504.7s]   seen 1,000,000 docs, kept 995,352, 4.58 GB text
+[   552.5s]   seen 1,100,000 docs, kept 1,094,358, 5.04 GB text
+[   602.7s]   seen 1,200,000 docs, kept 1,193,260, 5.49 GB text
+[   610.0s] docs_seen: 1205393
+[   610.0s] docs_kept: 1198615
+[   610.0s] kept_fraction: 0.9944
+[   610.0s] removed_by_rule: {'too_long': 1052, 'low_alpha_ratio': 305, 'duplicate': 5390, 'odd_word_length': 17, 'repeated_lines': 11, 'too_short': 3}
+[   610.0s] chars_kept: 5520002035
+[   610.0s] val_docs: 6015
+[   610.0s] doc_chars_median: 2933
+[   610.0s] est_gpt2_tokens_total: 1203685143
+[   610.0s] === part02 finished in 10.2 min (0.17 GPU-hours; multiply by your pod's $/hr for cost) ===
