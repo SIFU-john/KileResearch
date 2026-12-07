@@ -90,7 +90,7 @@ That contrast is the lesson. Our interpretation:
 
 We kept DPO's default-looking settings (β = 0.1, learning rate 10⁻⁶, 2 epochs) on purpose. Stronger regularization, such as a higher β, one epoch, or adding an SFT loss on the chosen answers, usually helps. Online RL, where the model is re-scored as it changes, avoids the problem entirely. That's Part 11.
 
-**Time and cost:** 11.8 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 11.8 min of run time on the H100, about $0.87 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

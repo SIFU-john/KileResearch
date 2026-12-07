@@ -88,7 +88,7 @@ The preset is named after GPT-2's 124M model, but with our 32,768-token vocabula
 
 **What it means.** The first loss, 10.55, is just 0.16 above the ideal ln(32,768) = 10.40, so the model starts out almost perfectly unsure, as it should. In 100 steps on one repeated batch the loss fell by 7 units, to 3.51, so gradients flow through every layer. Both checks pass, so the plumbing works. Whether it learns *general* patterns is Part 6's job.
 
-**Time and cost:** 9 s of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 9 s of run time on the H100, about $0.01 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

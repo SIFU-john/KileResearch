@@ -107,7 +107,7 @@ NVIDIA's datasheet lists 989 dense bf16 TFLOPS for this GPU. We measured 76.8% o
 
 **What it means.** bf16 ran about **15× faster than plain fp32** (759.6 against 52.0 TFLOPS), and TF32, which is the same fp32 code with one switch flipped, was already about 7× faster. Even a perfectly shaped matmul reached 76.8% of the datasheet peak, not 100%. The gap between formats is why Part 5 trains in bf16. The gap between measured and datasheet numbers is why we'll report **MFU** (model FLOPs utilization, the share of peak speed a real training run achieves) instead of trusting the brochure.
 
-**Time and cost:** the script itself took 3 s on the H100. {{CHECK: add the total pod time for this part and its cost at our pod's hourly rate.}}
+**Time and cost:** the script itself took 3 s on the H100, under $0.01 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

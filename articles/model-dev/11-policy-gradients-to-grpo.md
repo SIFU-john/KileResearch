@@ -92,7 +92,7 @@ We ran the same GRPO for 20 steps on our own KileGPT after its Part 8 SFT. Mean 
 
 Not quite zero: KileGPT got a few answers right (at most 4.7% of a batch), so 12% of groups had *some* signal. But 88% of groups were all wrong, and 20 steps never moved the average reward above a few percent. When every answer in a group is wrong, every advantage is zero and RL has nothing to amplify. When nearly every group is like that, RL can't get started. That is the series' central lesson in one number: **RL sharpens abilities that pretraining created. It doesn't create them from nothing.**
 
-**Time and cost:** 32.7 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 32.7 min of run time on the H100, about $2.40 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

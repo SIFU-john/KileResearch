@@ -92,7 +92,7 @@ Best size for this budget: **kile-20m**. The Chinchilla rule of thumb (D = 20N) 
 
 Our interpretation: for a fixed budget, **too big is a worse mistake than too small**. The 124M model didn't fail because big models are bad. It failed because it saw less than 2 tokens per parameter. Three points don't make a law, but they show the method labs use, with more points and much more compute.
 
-**Time and cost:** 26.9 min of run time on the H100 for the full run (evaluation plus scaling). {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 26.9 min of run time on the H100 for the full run (evaluation plus scaling), about $1.97 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

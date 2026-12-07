@@ -111,7 +111,7 @@ Both DPO and GRPO start from the same SFT model, so they compare like for like. 
 
 The honest summary: on one GPU in an afternoon, careful SFT plus GRPO got Qwen2.5-0.5B base to 39% on GSM8K. The Qwen team's own post-training, with far more data and compute, reached about 46% by the lenient measure.
 
-**Time and cost:** 32.6 min of run time on the H100. {{CHECK: cost at our pod's hourly rate, plus a total for the whole series.}}
+**Time and cost:** 32.6 min of run time on the H100, about $2.39 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this). **The whole series:** 3.0 GPU-hours of script time, about $13.36 at the same rate.
 
 ## Troubleshooting
 

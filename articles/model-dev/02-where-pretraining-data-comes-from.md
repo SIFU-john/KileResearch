@@ -92,7 +92,7 @@ Top domains: en.wikipedia.org (7,980), reference.com (3,201), britannica.com (2,
 
 **What it means.** As expected, FineWeb-Edu is already clean: our filters kept 99.4% of the documents we streamed. The biggest removal wasn't junk at all, it was **duplicates**, 5,390 of them, roughly one in every 220 pages. Next came 1,052 documents over 100,000 characters, mostly long reference dumps, and 305 pages that were mostly numbers or symbols. Only 3 pages were too short, because FineWeb's own pipeline had already removed short pages. The top domains, Wikipedia, reference.com and Britannica, show the "educational" classifier at work. An interesting example to look at is `example_kept_doc` in `metrics.json`, a real page the model will learn from.
 
-**Time and cost:** 10.2 min of run time on the H100. {{CHECK: cost at our pod's hourly rate. Note that this step could run on a cheaper CPU pod.}}
+**Time and cost:** 10.2 min of run time on the H100, about $0.75 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

@@ -84,7 +84,7 @@ Sentence: "Photosynthesis converts sunlight, water and CO2 into glucose; it's ho
 
 The full corpus became **1,198,827,959 training tokens** and 6,061,684 validation tokens. BPE training took 27.6 s and tokenizing everything took 281.1 s.
 
-**Time and cost:** 5.2 min of run time on the H100. {{CHECK: cost at our pod's hourly rate; like Part 2, this is CPU work.}}
+**Time and cost:** 5.2 min of run time on the H100, about $0.38 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

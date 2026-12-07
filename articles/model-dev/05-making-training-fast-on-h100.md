@@ -86,7 +86,7 @@ All together: **10.87× faster**, from 45,973 to 499,836 tokens per second, at a
 
 The end result is 10.9× faster at an MFU of 39.1%, comfortably inside the 30–50% range well-tuned training runs report. Lesson: measure. Our "obvious" ranking was wrong.
 
-**Time and cost:** 48 s of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 48 s of run time on the H100, about $0.06 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

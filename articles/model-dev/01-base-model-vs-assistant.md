@@ -86,7 +86,7 @@ Our interpretation: modern base models aren't the pure "continue the web page" m
 
 The real gap shows when we need a *specific format*. In Part 9, on 500 maths problems, this base model used the answer format we asked for only 4% of the time. One round of SFT took that to 99%. **The knowledge comes from pretraining; reliable behaviour comes from post-training.**
 
-**Time and cost:** 31 s of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 31 s of run time on the H100, about $0.04 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

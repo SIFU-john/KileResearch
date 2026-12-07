@@ -109,7 +109,7 @@ KileGPT after SFT:
 
 Our interpretation, which drives the rest of the series: **SFT teaches format, not ability.** KileGPT now writes answers that look like maths solutions, but an hour of pretraining didn't give it arithmetic or reasoning to draw on. Qwen's pretraining did, and SFT makes that ability easy to use.
 
-**Time and cost:** 21.9 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 21.9 min of run time on the H100, about $1.61 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 

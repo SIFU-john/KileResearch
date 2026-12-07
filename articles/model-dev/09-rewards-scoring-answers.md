@@ -94,7 +94,7 @@ This table is the main lesson of the article. **The scorer, not the model, expla
 
 **What it means.** Given 8 tries, the SFT model solves 76.5% of problems at least once, more than twice its single-try accuracy of 34.6%. On **72.5% of problems it is sometimes right and sometimes wrong**, and those mixed problems are where RL can learn. Only 4% of problems are always right, and 23.5% always wrong. The model often *can* solve a problem; it just doesn't do so reliably. Closing that gap is the job of DPO and GRPO.
 
-**Time and cost:** 5.3 min of run time on the H100. {{CHECK: cost at our pod's hourly rate.}}
+**Time and cost:** 5.3 min of run time on the H100, about $0.39 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
 ## Troubleshooting
 
