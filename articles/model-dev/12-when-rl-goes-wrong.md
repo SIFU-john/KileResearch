@@ -88,9 +88,9 @@ The KL leash slowed the drift (KL 0.093 against 0.146, and 256 against 300 token
 
 ### The full scoreboard
 
-Every model, the same 500 GSM8K test problems, the same greedy decoding and the same strict parser:
+We evaluated every model on the same 500 GSM8K test problems with greedy decoding. Strict scoring uses the last number after `####`. The alternative lenient parser uses a boxed answer when present and otherwise takes the last number anywhere in the response. It can select a different number, so its score can be lower, as in the GRPO row.
 
-| Model | Accuracy | Lenient | Format | Mean length |
+| Model | Strict accuracy | Lenient accuracy | Format | Mean length |
 |---|---|---|---|---|
 | Qwen2.5-0.5B base | 1.0% | 23.6% | 4.0% | 411.4 |
 | + SFT (Part 8) | 33.6% | 33.6% | 99.0% | 93.7 |
@@ -103,9 +103,9 @@ Every model, the same 500 GSM8K test problems, the same greedy decoding and the 
 
 Both DPO and GRPO start from the same SFT model, so they compare like for like. Reading top to bottom:
 
-- **SFT gave the biggest jump** (1.0% → 33.6%), almost all of it by fixing the answer format.
-- **GRPO added 5.6 points** on top (39.2%), the best score we measured with our own pipeline.
-- **DPO lost 10.4 points** (23.2%), a reminder that offline preference tuning can make a model worse while its training metrics look great.
+- **SFT gave the biggest strict-score gain** (1.0% → 33.6%). The lenient score also rose (23.6% → 33.6%). These results do not isolate the effect of answer formatting on accuracy.
+- **This GRPO run added 5.6 points** to strict accuracy (39.2%), the best strict score we measured with our pipeline.
+- **This DPO run lost 10.4 points** of strict accuracy (23.2%) even as its training metrics improved.
 - **The broken reward destroyed the model** (2.8%).
 - **The Instruct model is the hardest row to read.** It scores 0.0% on our strict format but 45.6% with the lenient parser: better maths than anything we trained, delivered in the wrong format.
 

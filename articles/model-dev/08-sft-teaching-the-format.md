@@ -103,11 +103,11 @@ KileGPT after SFT:
 
 **What it means.** Three findings:
 
-- **SFT fixed the format almost completely.** Qwen's format rate went from 4.0% to 99.0%, and accuracy from 1.0% to 33.6%. Most of that jump is the model finally *writing the answer where we look for it*. Average answer length also fell from 411 to 94 tokens.
+- **SFT fixed the format almost completely.** Qwen's format rate went from 4.0% to 99.0%, and accuracy from 1.0% to 33.6%. With the alternative, lenient parser, accuracy also rose from 23.6% to 33.6%. The experiment shows a large gain in format compliance but does not isolate how much of the accuracy gain came from formatting. Average answer length also fell from 411 to 94 tokens.
 - **Loss masking made no measurable difference here.** The unmasked copy scored 36.4% against 33.6% for the masked one. That 2.8-point gap is within the noise for 500 problems (about one standard error of a difference is 3 points), so we can't call a winner. Our interpretation: GSM8K prompts are short and similar to each other, so learning to predict them costs the model little. Masking matters more when prompts are long or varied, such as documents in RAG or multi-turn chats. We still mask, because it's the standard default and never hurt.
 - **KileGPT learned the format but not the maths.** Its format rate rose from 0% to 81%, but accuracy only reached 2.6% (13 of 500). Its answers look like worked solutions, as you can see above, but the arithmetic is nonsense.
 
-Our interpretation, which drives the rest of the series: **SFT teaches format, not ability.** KileGPT now writes answers that look like maths solutions, but an hour of pretraining didn't give it arithmetic or reasoning to draw on. Qwen's pretraining did, and SFT makes that ability easy to use.
+Our interpretation: both models learned the requested format, but their post-training accuracy differed substantially. KileGPT reached 81% format compliance and 2.6% strict accuracy. Qwen reached 99% format compliance and 33.6% strict accuracy.
 
 **Time and cost:** 21.9 min of run time on the H100, about $1.61 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
@@ -125,7 +125,7 @@ Our interpretation, which drives the rest of the series: **SFT teaches format, n
 - SFT is plain next-token training on example conversations, formatted with a chat template.
 - Loss masking trains the model on the assistant's tokens only.
 - Training on the end-of-turn token is how a model learns to stop.
-- SFT teaches format and style. It can't create abilities that pretraining didn't provide.
+- SFT can improve format compliance even when task accuracy remains low.
 
 ## What's next
 

@@ -54,7 +54,7 @@ bash part07/run.sh
 
 Open `isoflop.png` and `iso_val_curves.png` in `results/model-dev/part07/`.
 
-✅ **You should see** one point per model size. The lowest point is the best size for this budget.
+✅ **You should see** one point per model size. The lowest point is the best tested size for this budget.
 
 ### Step 3 (optional): Only evaluate
 
@@ -86,11 +86,11 @@ KileGPT scores **1.7 points above random**. With 10,042 questions, one standard 
 
 ![Final validation loss of three model sizes trained with the same compute](../../results/model-dev/part07/isoflop.png)
 
-Best size for this budget: **kile-20m**. The Chinchilla rule of thumb (D = 20N) predicts about 35,918,414 parameters.
+Best tested size for this budget: **kile-20m**. The Chinchilla rule of thumb (D = 20N) predicts about 35,918,414 parameters.
 
-**What it means.** At this budget **the smallest model won**: 20M parameters trained on 924M tokens beat 50M on 512M, and both crushed 124M on just 200M tokens (1.8 tokens per parameter, far too little data). The Chinchilla rule predicts an optimum of about 36M parameters, between our two best points, and our curve is consistent with that: the minimum lies somewhere between 20M and 50M. The 20M model read 924M tokens, less than our 1.2B-token corpus, so it didn't need to repeat data to win.
+**What it means.** At this budget **the smallest tested model won**: kile-20m (23.6M parameters) had lower validation loss than kile-50m (42.5M) and kile-124m (110.9M). The Chinchilla rule predicts an optimum of about 36M parameters. We tested neither a size close to that prediction nor any size below 23.6M, so the experiment leaves the location of the optimum unresolved. The 20M model read 924M tokens, less than our 1.2B-token corpus, so it didn't need to repeat data to win.
 
-Our interpretation: for a fixed budget, **too big is a worse mistake than too small**. The 124M model didn't fail because big models are bad. It failed because it saw less than 2 tokens per parameter. Three points don't make a law, but they show the method labs use, with more points and much more compute.
+At this budget, the two smaller configurations achieved lower validation loss than the largest configuration, which saw 1.8 tokens per parameter. A follow-up could test sizes below 23.6M and around 36M at the same compute budget.
 
 **Time and cost:** 26.9 min of run time on the H100 for the full run (evaluation plus scaling), about $1.97 at our pod's $4.40 per GPU-hour (script time only; pod start-up and idle time add to this).
 
