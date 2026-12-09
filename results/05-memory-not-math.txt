@@ -1,0 +1,85 @@
+Results log: Part 05, Why AI Speed Is a Memory Problem, Not a Math Problem
+Kile Research · Beginner's Guide to Inference
+
+RUN INFO
+Date (UTC):   2026-12-04, runs between ~21:50 and ~22:00
+Article:      articles/05-memory-not-math.md
+Script:       scripts/speed_limit.py
+Base commit:  9197584
+
+HARDWARE
+CPU:          Intel Core i9-8950HK (6 cores / 12 threads, 2.9 GHz base)
+GPU:          none used (Ollama reports 100% CPU)
+RAM:          16 GB DDR4-2400, 2 x 8 GB, one DIMM per channel (system_profiler SPMemoryDataType)
+OS:           macOS 15.7.9
+Power state:  on battery (not plugged in) for all runs
+
+SOFTWARE
+Ollama:       0.40.18 (ollama --version)
+Python:       3.11.4
+Models (ollama list):
+  qwen2.5:0.5b                 a8b0c5157701  397 MB  Q4_K_M
+  qwen2.5:0.5b-instruct-q8_0   84d044692a2c  531 MB  Q8_0
+  qwen2.5:0.5b-instruct-fp16   c82efd44bfdc  994 MB  F16
+  qwen2.5:1.5b                 65ec06548149  986 MB  Q4_K_M (run A only)
+
+SETTINGS
+Bandwidth input: 38.4 GB/s = 2400 MT/s x 8 bytes x 2 channels (theoretical peak, not measured)
+Prompt: ~300-token "Summarise this in one sentence" prompt with a random first line (defeats prompt caching)
+Options: temperature=0, num_predict=100
+Runs: 1 warm-up (num_predict=1) per model, then 3 timed runs; medians reported
+
+PREDICTION (tok/s ceiling = 38.4 / size in GB)
+  Q4_K_M  0.398 GB -> 96.5
+  Q8_0    0.531 GB -> 72.3
+  F16     0.994 GB -> 38.6
+
+RAW OUTPUT
+
+Run A: HEAVY CONTENTION. Discarded from the article's headline numbers.
+Load average ~50 on 12 threads; another Ollama runner at ~590% CPU serving other jobs.
+Memory bandwidth: 38.4 GB/s
+
+model                        | size GB | predicted | read tok/s | write tok/s | % of limit
+qwen2.5:0.5b                 |    0.40 |      96.5 |        132 |        14.2 |        15%
+qwen2.5:0.5b-instruct-q8_0   |    0.53 |      72.3 |        126 |         8.9 |        12%
+qwen2.5:0.5b-instruct-fp16   |    0.99 |      38.6 |        151 |         5.8 |        15%
+qwen2.5:1.5b                 |    0.99 |      38.9 |         76 |         8.5 |        22%
+
+Run B: QUIET. Load average 7.4 at start, no other Ollama runner busy. Headline run.
+Memory bandwidth: 38.4 GB/s
+
+model                        | size GB | predicted | read tok/s | write tok/s | % of limit
+qwen2.5:0.5b                 |    0.40 |      96.5 |        367 |        57.1 |        59%
+qwen2.5:0.5b-instruct-q8_0   |    0.53 |      72.3 |        315 |        42.0 |        58%
+qwen2.5:0.5b-instruct-fp16   |    0.99 |      38.6 |        275 |        23.4 |        61%
+
+Run C: LIGHT CONTENTION. Load average 10-13 during the run.
+Memory bandwidth: 38.4 GB/s
+
+model                        | size GB | predicted | read tok/s | write tok/s | % of limit
+qwen2.5:0.5b                 |    0.40 |      96.5 |        285 |        47.8 |        49%
+qwen2.5:0.5b-instruct-q8_0   |    0.53 |      72.3 |        302 |        40.8 |        56%
+qwen2.5:0.5b-instruct-fp16   |    0.99 |      38.6 |        343 |        18.3 |        47%
+
+SUMMARY (decode tok/s, % of predicted ceiling)
+Version  | Predicted | Part 4 (published) | Run B (quiet) | Run C (light load) | Run A (heavy load)
+Q4_K_M   | 96.5      | ~57 (59%)          | 57.1 (59%)    | 47.8 (49%)         | 14.2 (15%)
+Q8_0     | 72.3      | ~47 (65%)          | 42.0 (58%)    | 40.8 (56%)         |  8.9 (12%)
+F16      | 38.6      | ~24 (62%)          | 23.4 (61%)    | 18.3 (47%)         |  5.8 (15%)
+
+OBSERVATIONS
+Measured: on a quiet machine every quant level decodes at 58-65% of the bandwidth / size ceiling,
+  both today (Run B) and in the Part 4 benchmark.
+Measured: decode speed scales with model size. Size ratio F16/Q4 = 2.50x; speed ratio (Run B) = 2.44x.
+Measured: prefill (read tok/s) is 6-12x faster than decode in Run B (6-19x in Run C).
+Anomaly: background load cuts decode speed sharply (Run A ~4x slower). Prefill varied 275-367 tok/s across runs.
+Interpretation (ours): decode is memory-bandwidth-bound on this rig. The roughly constant ~60% share across
+  quant levels fits a shared memory limit, not a compute limit.
+Estimate (not measured): compute ceiling ~550 GFLOP/s (6 cores x 2.9 GHz x 32 FP32 FLOPs/cycle AVX2)
+  / ~1 GFLOP per token (2 x 494M params) -> ~550 tok/s, about 14x above the F16 memory ceiling.
+
+UNTESTED / NOT REPRODUCED
+- 7B-model ceilings for Apple M2, RTX 4090 and H100 in the article are predictions from published bandwidth specs, not runs.
+- Memory bandwidth was not measured with a benchmark tool (e.g. STREAM); 38.4 GB/s is the DDR4 spec peak.
+- All runs were on battery power. A plugged-in rerun was not done.

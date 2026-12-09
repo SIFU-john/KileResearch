@@ -37,7 +37,7 @@ Week 1 test rig: Ollama 0.40.11 · Intel Core i9-8950HK (CPU only, no GPU) · ma
 
 | # | Date | Working title | Status |
 |---|---|---|---|
-| 5 | Mon 11/9 | Why AI Speed Is a Memory Problem, Not a Math Problem | 📝 Planned |
+| 5 | Mon 11/9 | [Why AI Speed Is a Memory Problem, Not a Math Problem](articles/05-memory-not-math.md) · [`speed_limit.py`](scripts/speed_limit.py) | ✅ Written |
 | 6 | Tue 11/10 | The KV Cache: Why Long Chats Get Slower | 📝 Planned |
 | 7 | Thu 11/12 | One Model, Many Users: Batching Explained with a Load Test | 📝 Planned |
 | 8 | Fri 11/13 | Your First AI Evaluation: Test Quality, Not Just Speed | 📝 Planned |
